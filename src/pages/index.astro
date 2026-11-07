@@ -8,6 +8,9 @@ const description = "La lettre — nouveautés par e-mail. Pas de spam, désinsc
 
 <Base title={title} description={description} image="/images/pp.jpg">
   <div class="home-mail">
+    <div class="avatar">
+      <img src="/images/pp.jpg" alt="Dário Pinheiro" width="112" height="112" fetchpriority="high" />
+    </div>
     <img class="home-crown" src="/images/crown.svg" alt="" width="44" height="33" />
     <h1>Dário Pinheiro</h1>
     <p class="tag">La lettre. Pas de spam, désinscription en un clic.</p>
@@ -25,6 +28,19 @@ const description = "La lettre — nouveautés par e-mail. Pas de spam, désinsc
     margin: 0 auto;
     padding: 48px 8px 32px;
     text-align: center;
+  }
+  .avatar {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   .home-crown { display: block; margin: 0 auto 14px; opacity: 0.9; }
   h1 {
