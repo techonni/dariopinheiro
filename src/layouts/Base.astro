@@ -1,17 +1,13 @@
 ---
-import "../styles/global.css";
-import "../styles/dark.css";
-
 interface Props {
   title: string;
   description: string;
-  ogType?: "website" | "article";
   image?: string;
 }
 
-const { title, description, ogType = "website", image } = Astro.props;
+const { title, description, image = "/images/soulja/dope-cover.webp" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const imageUrl = image ? new URL(image, Astro.site).href : undefined;
+const imageUrl = new URL(image, Astro.site).href;
 ---
 
 <!doctype html>
@@ -19,37 +15,29 @@ const imageUrl = image ? new URL(image, Astro.site).href : undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050505" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Dário Pinheiro" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Soulja Boy Universe" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {imageUrl && <meta property="og:image" content={imageUrl} />}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Russo+One&family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
     <slot name="head" />
   </head>
   <body>
-    <header class="site-header" data-sticky-header>
-      <a class="brand" href="/" aria-label="Accueil">
-        <img class="brand-mark" src="/images/crown.svg" alt="" width="30" height="30" />
-        <span class="brand-name">Dario</span>
-      </a>
-    </header>
-    <div class="column">
-      <main>
-        <slot />
-      </main>
-      <footer class="site-footer">
-        <p class="small">© {new Date().getFullYear()} Dário Pinheiro</p>
-      </footer>
-    </div>
+    <slot />
     <script is:inline type="module" defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "27e3335e04134650bc746cdb8b005364"}'></script>
   </body>
 </html>

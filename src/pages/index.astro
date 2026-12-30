@@ -1,61 +1,544 @@
 ---
 import Base from "../layouts/Base.astro";
-import NewsletterForm from "../components/NewsletterForm.astro";
 
-const title = "Dário Pinheiro";
-const description = "La lettre — nouveautés par e-mail. Pas de spam, désinscription en un clic.";
+const title = "Soulja Boy Universe · Le site fan de Soulja Boy";
+const description =
+  "Site de fan non officiel consacré à Soulja Boy (DeAndre Way) : biographie, discographie, galerie, SODMG, jeux vidéo et anecdotes.";
+
+const oldHits = [
+  { year: "2007", name: "Crank That (Soulja Boy)", note: "N°1 du Billboard Hot 100 pendant 7 semaines", apple: "https://music.apple.com/us/album/crank-that-soulja-boy/1443190317?i=1443190324", yt: "https://www.youtube.com/watch?v=8UFIYGkROII" },
+  { year: "2007", name: "Soulja Girl (feat. I-15)", note: "Deuxième single de l'album Souljaboytellem.com", apple: "https://music.apple.com/us/album/soulja-girl-feat-i-15/1443190317?i=1443190547", yt: "https://www.youtube.com/watch?v=O25niFJldUQ" },
+  { year: "2007", name: "Yahhh! (feat. Arab)", note: "Single de l'album Souljaboytellem.com", apple: "https://music.apple.com/us/album/yahhh/1443190317?i=1443190545", yt: "https://www.youtube.com/watch?v=Om4eqmF1hlM" },
+  { year: "2007", name: "Donk", note: "Extrait de l'album Souljaboytellem.com", apple: "https://music.apple.com/us/album/donk/1443190317?i=1443190544" },
+  { year: "2008", name: "Bird Walk", note: "Premier single de iSouljaBoyTellem", apple: "https://music.apple.com/us/album/bird-walk/1444004459?i=1444004980" },
+  { year: "2008", name: "Turn My Swag On", note: "Top 20 du Billboard Hot 100", apple: "https://music.apple.com/us/album/turn-my-swag-on/1444004459?i=1444005185", yt: "https://www.youtube.com/watch?v=9yRme0C2pmI" },
+  { year: "2008", name: "Kiss Me Thru the Phone (feat. Sammie)", note: "N°3 du Billboard Hot 100, plus d'un milliard d'écoutes sur Spotify (2026)", apple: "https://music.apple.com/us/album/kiss-me-thru-the-phone-feat-sammie/1444004459?i=1444005356", yt: "https://www.youtube.com/watch?v=47Fbo4kU2AU" },
+  { year: "2010", name: "Pretty Boy Swag", note: "Premier single de The DeAndre Way", apple: "https://music.apple.com/us/album/pretty-boy-swag/1443168141?i=1443168642", yt: "https://www.youtube.com/watch?v=KTJVlJ25S8c" },
+  { year: "2010", name: "Blowing Me Kisses", note: "Deuxième single de The DeAndre Way", apple: "https://music.apple.com/us/album/blowing-me-kisses/1443168141?i=1443168670" },
+  { year: "2010", name: "Speakers Going Hammer", note: "Single de The DeAndre Way", apple: "https://music.apple.com/us/album/speakers-going-hammer/1443168141?i=1443168500" },
+];
+
+const albums = [
+  { year: "2007", name: "Souljaboytellem.com", url: "https://music.apple.com/us/album/souljaboytellem-com/1443190317" },
+  { year: "2008", name: "iSouljaBoyTellem", url: "https://music.apple.com/us/album/isouljaboytellem/1444004459" },
+  { year: "2010", name: "The DeAndre Way", url: "https://music.apple.com/us/album/the-deandre-way/1443168141" },
+  { year: "2014", name: "King Soulja 3", url: "https://music.apple.com/us/album/king-soulja-3/897181680" },
+  { year: "2015", name: "Loyalty", url: "https://music.apple.com/us/album/loyalty/962417994" },
+  { year: "2015", name: "S.Beezy", url: "https://music.apple.com/us/album/s-beezy/1067028255" },
+  { year: "2016", name: "Stacks on Deck", url: "https://music.apple.com/us/album/stacks-on-deck/1088655413" },
+  { year: "2016", name: "Better Late Than Never", url: "https://music.apple.com/us/album/better-late-than-never/1117252205" },
+  { year: "2018", name: "King Soulja 8", url: "https://music.apple.com/us/album/king-soulja-8/1339461104" },
+  { year: "2018", name: "Best to Ever Do It", url: "https://music.apple.com/us/album/best-to-ever-do-it/1408975298" },
+  { year: "2018", name: "Young Drako", url: "https://music.apple.com/us/album/young-drako/1436508781" },
+  { year: "2020", name: "Swag 3", url: "https://music.apple.com/us/album/swag-3/1542564287" },
+  { year: "2021", name: "Soulja World", url: "https://music.apple.com/us/album/soulja-world/1551696098" },
+  { year: "2021", name: "Big Draco", url: "https://music.apple.com/us/album/big-draco/1577038308" },
+  { year: "2021", name: "Big Draco 2", url: "https://music.apple.com/us/album/big-draco-2/1596331469" },
+  { year: "2022", name: "First To Do It", url: "https://music.apple.com/us/album/first-to-do-it/1650470095" },
+  { year: "2023", name: "Swag 5", url: "https://music.apple.com/us/album/swag-5/1680235031" },
+  { year: "2024", name: "Swag 6", url: "https://music.apple.com/us/album/swag-6/1728906459" },
+  { year: "2024", name: "Swag Season", url: "https://music.apple.com/us/album/swag-season/1757287116" },
+  { year: "2024", name: "Diary Of A Soulja", url: "https://music.apple.com/us/album/diary-of-a-soulja/1784049345" },
+  { year: "2025", name: "The Influence", url: "https://music.apple.com/us/album/the-influence/1794444186" },
+  { year: "2025", name: "Draco Season", url: "https://music.apple.com/us/album/draco-season/1834816862" },
+  { year: "2025", name: "Swag 7", url: "https://music.apple.com/us/album/swag-7/1844148694" },
+  { year: "2026", name: "DRIP", url: "https://music.apple.com/us/album/drip/1891943610" },
+  { year: "2026", name: "DRIP 2", url: "https://music.apple.com/us/album/drip-2/6847996216" },
+];
+
+const latest = [
+  { date: "25 déc. 2026", name: "Walk It", kind: "Single", url: "https://music.apple.com/us/album/walk-it/6852484835?i=6852484837" },
+  { date: "18 déc. 2026", name: "DRIP 2", kind: "Album, 14 titres", url: "https://music.apple.com/us/album/drip-2/6847996216" },
+  { date: "17 déc. 2026", name: "Candy (feat. Taffy) [Remix]", kind: "Single", url: "https://music.apple.com/us/album/candy-feat-taffy-remix/6848334257?i=6848334258" },
+  { date: "30 oct. 2026", name: "This One For The Radio", kind: "Single", url: "https://music.apple.com/us/album/this-one-for-the-radio/6829321046?i=6829321047" },
+  { date: "15 oct. 2026", name: "Candy", kind: "Single", url: "https://music.apple.com/us/album/candy/6823305796?i=6823305797" },
+  { date: "27 sept. 2026", name: "Extraordinary", kind: "Single", url: "https://music.apple.com/us/album/extraordinary/6817974978?i=6817974979" },
+  { date: "10 sept. 2026", name: "Be Like Me", kind: "Single", url: "https://music.apple.com/us/album/be-like-me/6810670813?i=6810670814" },
+  { date: "13 août 2026", name: "Marvelous 2", kind: "Single", url: "https://music.apple.com/us/album/marvelous-2/6801437540?i=6801437786" },
+  { date: "6 août 2026", name: "Marvelous", kind: "Single", url: "https://music.apple.com/us/album/marvelous/6798870162?i=6798870163" },
+  { date: "8 juil. 2026", name: "Lean & Swag", kind: "Single", url: "https://music.apple.com/us/album/lean-swag/6789157208?i=6789157209" },
+  { date: "10 avr. 2026", name: "DRIP", kind: "Album, 13 titres", url: "https://music.apple.com/us/album/drip/1891943610" },
+  { date: "18 mars 2026", name: "Do My Dance", kind: "Single", url: "https://music.apple.com/us/album/do-my-dance/1886361649?i=1886361650" },
+  { date: "3 oct. 2025", name: "Swag 7", kind: "Album surprise, 16 titres", url: "https://music.apple.com/us/album/swag-7/1844148694" },
+  { date: "22 août 2025", name: "Draco Season", kind: "Album, 15 titres", url: "https://music.apple.com/us/album/draco-season/1834816862" },
+];
+
+const gallery = [
+  { src: "/images/soulja/dope-cover.webp", w: 900, h: 1165, alt: "Soulja Boy en couverture du magazine DOPE, édition printemps 2012", caption: "En couverture de DOPE Magazine, printemps 2012", credit: "Arialyssa", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", page: "https://commons.wikimedia.org/wiki/File:-_SOULJA_-_DOPE_Magazine_Cover_KING_-_Spring_2k12_HIGH_RISE_Onyx_Edition_(Issue_009).jpg" },
+  { src: "/images/soulja/e3-2018.webp", w: 512, h: 781, alt: "Soulja Boy au micro lors d'une interview avec Bandai Namco à l'E3 2018", caption: "Interview avec Bandai Namco à l'E3 2018", credit: "Bandai Namco Entertainment America", license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0", page: "https://commons.wikimedia.org/wiki/File:Soulja.jpg" },
+  { src: "/images/soulja/youtube-live.webp", w: 500, h: 589, alt: "Soulja Boy Tell 'Em lors de YouTube Live en 2008", caption: "Soulja Boy Tell 'Em à YouTube Live, 2008", credit: "Reed Kavner", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Soulja_Boy_Tell_%27Em_on_YouTube_Live.jpg" },
+  { src: "/images/soulja/mr-thug.webp", w: 587, h: 569, alt: "Soulja Boy avec Mr. Thug en 2013", caption: "Avec Mr. Thug, 2013", credit: "Marshall Lee", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Soujia_Boy_and_Mr._Thug.jpg" },
+  { src: "/images/soulja/m2thak.webp", w: 640, h: 782, alt: "Soulja Boy avec M2thaK en 2017", caption: "Avec M2thaK, 2017", credit: "Greenpeace17", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Soulja_Boy_and_M2thaK.jpg" },
+  { src: "/images/soulja/yoooouuuu.webp", w: 1100, h: 825, alt: "Soulja Boy Tell 'Em sur le plateau de PopTub en 2008", caption: "Sur le plateau de PopTub, 2008", credit: "Reed Kavner", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:YOOOOUUUUU!.jpg" },
+];
+
+const videos = [
+  { id: "8UFIYGkROII", label: "Crank That (Soulja Boy)" },
+  { id: "9yRme0C2pmI", label: "Turn My Swag On" },
+  { id: "47Fbo4kU2AU", label: "Kiss Me Thru The Phone ft. Sammie" },
+  { id: "KTJVlJ25S8c", label: "Pretty Boy Swag" },
+];
+
+const sources = [
+  { label: "Wikipédia (français) — Soulja Boy", url: "https://fr.wikipedia.org/wiki/Soulja_Boy" },
+  { label: "Wikipedia (anglais) — Soulja Boy", url: "https://en.wikipedia.org/wiki/Soulja_Boy" },
+  { label: "Apple Music — Soulja Boy Tell 'Em (discographie)", url: "https://music.apple.com/us/artist/soulja-boy-tell-em/251832454" },
+  { label: "Apple Music — Soulja boy, sorties SODMG Records (2025-2026)", url: "https://music.apple.com/us/artist/soulja-boy/1479410819" },
+  { label: "Billboard — Soulja Boy Channels His Inner-Beyoncé With 'Swag 7' Surprise Album (3 octobre 2025)", url: "https://www.billboard.com/music/rb-hip-hop/soulja-boy-swag-7-album-release-surprise-1236081859/" },
+  { label: "The FADER — Soulja Boy's Breakfast Club interview is the best comeback of 2019 (16 janvier 2019)", url: "https://www.thefader.com/2019/01/16/soulja-boys-breakfast-club-interview-comeback-drake-kanye" },
+  { label: "DJRo — Soulja Boy Joins Exclusive Billion Stream Club, Drops 'DRIP 2' (23 décembre 2026)", url: "https://djro.com/2026/12/soulja-boy-joins-exclusive-billion-stream-club-drops-drip-2/" },
+  { label: "That Grape Juice — Soulja Boy Celebrates 1 Billion Streams for 'Kiss Me Thru The Phone' (24 décembre 2026)", url: "https://thatgrapejuice.net/2026/12/soulja-boy-celebrates-1-billion-streams-for" },
+  { label: "Wikimedia Commons — catégorie Soulja Boy (photos de la galerie)", url: "https://commons.wikimedia.org/wiki/Category:Soulja_Boy" },
+];
 ---
 
-<Base title={title} description={description} image="/images/pp.jpg?v=2">
-  <div class="home-mail">
-    <div class="avatar">
-      <img src="/images/pp.jpg?v=2" alt="Dário Pinheiro" width="112" height="112" fetchpriority="high" />
-    </div>
-    <img class="home-crown" src="/images/crown.svg" alt="" width="44" height="33" />
-    <h1>Dário Pinheiro</h1>
-    <p class="tag">La lettre. Pas de spam, désinscription en un clic.</p>
-    <NewsletterForm
-      id="home"
-      title="La lettre"
-      text="Les nouveautés par e-mail."
-    />
-  </div>
+<Base title={title} description={description}>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="logo" href="#accueil"><span class="logo-sb">SB</span> SODMG</a>
+    <nav aria-label="Sections">
+      <a href="#biographie">Biographie</a>
+      <a href="#discographie">Discographie</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#famille">Famille</a>
+      <a href="#business">Business</a>
+      <a href="#anecdotes">Anecdotes</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <p class="hero-kicker">Stacks On Deck · SODMG</p>
+      <h1 class="hero-title"><span>Soulja</span> <span class="gold">Boy</span></h1>
+      <p class="hero-you">Youuuuu<span class="bang">!</span></p>
+      <p class="hero-sub">L'univers de <strong>DeAndre « Soulja Boy » Way</strong> : le rappeur qui a fait danser Internet avec « Crank That ».</p>
+      <figure class="hero-photo">
+        <img src="/images/soulja/dope-cover.webp" alt="Soulja Boy en couverture du magazine DOPE, printemps 2012" width="900" height="1165" fetchpriority="high" />
+        <figcaption>Photo : Arialyssa, <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener">CC BY 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:-_SOULJA_-_DOPE_Magazine_Cover_KING_-_Spring_2k12_HIGH_RISE_Onyx_Edition_(Issue_009).jpg" rel="noopener">Wikimedia Commons</a></figcaption>
+      </figure>
+      <div class="hero-cta">
+        <a class="btn btn-green" href="#biographie">Découvrir son histoire</a>
+        <a class="btn btn-gold" href="#discographie">Écouter ses sons</a>
+      </div>
+      <ul class="ticker" aria-label="Expressions cultes">
+        <li>Crank That</li><li>Superman that ho</li><li>Turn My Swag On</li><li>Soulja Boy Tell 'Em</li><li>Big Draco</li><li>SODMG</li>
+      </ul>
+    </section>
+
+    <section id="biographie" class="sec">
+      <h2><span class="num">01</span> Biographie</h2>
+      <div class="bio-grid">
+        <aside class="infobox" aria-label="Fiche d'identité">
+          <p class="infobox-title">Soulja Boy</p>
+          <img class="infobox-img" src="/images/soulja/e3-2018.webp" alt="Soulja Boy à l'E3 2018" width="512" height="781" loading="lazy" />
+          <p class="infobox-cap">À l'E3 2018. Photo : Bandai Namco Entertainment America, <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener">CC BY 3.0</a></p>
+          <dl>
+            <dt>Nom de naissance</dt><dd>DeAndre Cortez Way</dd>
+            <dt>Surnoms</dt><dd>Soulja Boy Tell 'Em, Big Draco</dd>
+            <dt>Naissance</dt><dd>28 juillet 1990, Chicago (Illinois)</dd>
+            <dt>Origine</dt><dd>Atlanta (Géorgie)</dd>
+            <dt>Genres</dt><dd>Hip-hop sudiste, snap, pop-rap</dd>
+            <dt>Activités</dt><dd>Rappeur, auteur, producteur, acteur, entrepreneur</dd>
+            <dt>Activité</dt><dd>Depuis 2004</dd>
+            <dt>Labels</dt><dd>Stacks on Deck (SODMG), Collipark, Interscope (ancien)</dd>
+            <dt>Signature</dt><dd><img class="sig" src="/images/soulja/signature.svg" alt="Signature de Soulja Boy" width="160" height="109" loading="lazy" /></dd>
+          </dl>
+        </aside>
+
+        <div class="prose">
+          <p class="lead"><strong>Soulja Boy</strong>, de son vrai nom <strong>DeAndre Cortez Way</strong>, né le 28 juillet 1990 à Chicago, est un rappeur, producteur et entrepreneur américain. Il devient célèbre en 2007 grâce à « Crank That (Soulja Boy) », un tube né sur Internet et accompagné d'une danse devenue virale.</p>
+
+          <h3>Enfance</h3>
+          <p>Né à Chicago, il déménage à l'âge de six ans à Atlanta, en Géorgie, où il se passionne pour le rap. À 14 ans, il part vivre à Batesville, dans le Mississippi, avec son père. Celui-ci lui installe un studio d'enregistrement pour développer sa musique.</p>
+
+          <h3>Les débuts sur Internet (2004-2007)</h3>
+          <p>Dès 2005, il publie sur Newgrounds puis sur le site musical SoundClick. Encouragé par les retours positifs, il ouvre des comptes sur YouTube et Myspace. Il enregistre ses premiers morceaux avec un ordinateur et la version démo du logiciel FL Studio. En mars 2007 sort son premier album indépendant, <em>Unsigned and Still Major: Da Album Before Da Album</em>.</p>
+
+          <h3>L'explosion « Crank That » (2007)</h3>
+          <p>Toujours en mars 2007, il enregistre « Crank That (Soulja Boy) » et tourne un clip à petit budget où il montre la danse du même nom. Le titre sort en single le 2 mai 2007. Il signe chez Collipark Music, en partenariat avec Interscope Records. Le 1<sup>er</sup> septembre 2007, « Crank That » atteint la première place du Billboard Hot 100, où il reste sept semaines non consécutives. Le morceau est nommé aux Grammy Awards 2008 dans la catégorie « Best Rap Song ».</p>
+          <p>Son premier album chez une major, <em>Souljaboytellem.com</em>, sort le 2 octobre 2007 et monte à la 4<sup>e</sup> place du Billboard 200. Malgré des critiques souvent négatives, il lance une nouvelle tendance : des danses et des sons faits pour circuler sur le web.</p>
+
+          <h3>iSouljaBoyTellem et The DeAndre Way (2008-2010)</h3>
+          <p>Son deuxième album, <em>iSouljaBoyTellem</em> (décembre 2008), contient « Turn My Swag On » et « Kiss Me Thru the Phone » (avec Sammie), tous deux dans le top 20 du Hot 100. En 2010, Forbes le classe 18<sup>e</sup> des « Hip-Hop Cash Kings », avec 7 millions de dollars gagnés cette année-là. Le troisième album, <em>The DeAndre Way</em> (30 novembre 2010), porté par « Pretty Boy Swag », connaît un succès commercial plus faible. Il quitte ensuite Interscope pour une carrière indépendante.</p>
+
+          <h3>L'ère des mixtapes et du label SODMG (2011-2018)</h3>
+          <p>Devenu indépendant, il enchaîne les mixtapes, souvent inspirées des jeux vidéo et des mangas (<em>1UP</em>, <em>Mario &amp; Domo vs. the World</em>), sur son label Stacks on Deck Entertainment (SODMG). Fin 2013, Drake remixe son morceau « We Made It ». Suivent les albums <em>King Soulja 3</em> (2014), <em>Loyalty</em> (2015), <em>Best to Ever Do It</em> (2018) et <em>Young Drako</em> (2018).</p>
+
+          <h3>Le retour médiatique (2018-2019)</h3>
+          <p>Fin 2018, dans un Instagram Live, il affirme avoir réalisé « le plus gros comeback de 2018 », et non Tyga. L'extrait devient viral. Début 2019, il défend cette position dans l'émission radio <em>The Breakfast Club</em>, où il s'en prend aussi à Drake et Kanye West. Un passage sur Drake devient un mème très partagé. En décembre 2018, il lance aussi sa console de jeux vidéo, la SouljaGame.</p>
+
+          <h3>Big Draco aujourd'hui (2020-2026)</h3>
+          <p>Il continue de sortir des projets à un rythme soutenu : <em>Swag 3</em> (2020), <em>Big Draco</em> et <em>Big Draco 2</em> (2021), <em>Swag 6</em> (2024), <em>Draco Season</em> et <em>Swag 7</em> (2025), puis <em>DRIP</em> (avril 2026) et <em>DRIP 2</em> (18 décembre 2026). En décembre 2026, « Kiss Me Thru the Phone » dépasse le milliard d'écoutes sur Spotify, et il entre dans le « Billions Club » de la plateforme. Le 3 décembre 2026, il assure le show de la mi-temps d'un match Rams–Chiefs au SoFi Stadium. Le 10 octobre 2026, il dit s'intéresser à une candidature à l'élection présidentielle américaine de 2028.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="discographie" class="sec">
+      <h2><span class="num">02</span> Discographie</h2>
+
+      <h3 class="sub-title">Les classiques</h3>
+      <ul class="tracks">
+        {oldHits.map((t) => (
+          <li class="track">
+            <span class="track-year">{t.year}</span>
+            <span class="track-info"><strong>{t.name}</strong><small>{t.note}</small></span>
+            <span class="track-links">
+              <a href={t.apple} target="_blank" rel="noopener">Apple Music</a>
+              {t.yt && <a href={t.yt} target="_blank" rel="noopener">YouTube</a>}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="sub-title">Albums et projets</h3>
+      <ul class="albums">
+        {albums.map((a) => (
+          <li><a href={a.url} target="_blank" rel="noopener"><span class="album-year">{a.year}</span><span class="album-name">{a.name}</span></a></li>
+        ))}
+      </ul>
+
+      <h3 class="sub-title">Les dernières sorties</h3>
+      <ul class="tracks">
+        {latest.map((t) => (
+          <li class="track">
+            <span class="track-year small">{t.date}</span>
+            <span class="track-info"><strong>{t.name}</strong><small>{t.kind}</small></span>
+            <span class="track-links"><a href={t.url} target="_blank" rel="noopener">Apple Music</a></span>
+          </li>
+        ))}
+      </ul>
+      <p class="note">Dates et liens vérifiés sur Apple Music (les sorties 2026 sont publiées sous le label SODMG Records).</p>
+    </section>
+
+    <section id="galerie" class="sec">
+      <h2><span class="num">03</span> Galerie</h2>
+      <div class="gallery">
+        {gallery.map((g) => (
+          <figure class={g.wide ? "g-item wide" : "g-item"}>
+            <a href={g.page} target="_blank" rel="noopener"><img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" /></a>
+            <figcaption>
+              <span class="g-cap">{g.caption}</span>
+              <span class="g-credit">{g.credit}, <a href={g.licenseUrl} target="_blank" rel="noopener">{g.license}</a>, <a href={g.page} target="_blank" rel="noopener">Wikimedia Commons</a></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <h3 class="sub-title">Clips officiels</h3>
+      <div class="videos">
+        {videos.map((v) => (
+          <div class="video">
+            <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}`} title={`Soulja Boy - ${v.label}`} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <p>{v.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="famille" class="sec">
+      <h2><span class="num">04</span> Famille &amp; vie privée</h2>
+      <div class="prose card">
+        <p>DeAndre Way naît à Chicago. D'après la Wikipédia francophone, il déménage avec sa mère à Atlanta, où il grandit ; ses parents se séparent ensuite. À 14 ans, il rejoint son père à Batesville, dans le Mississippi.</p>
+        <p>Dans la nuit du 22 mars 2011, son frère cadet, Deion Jenkins, meurt dans un accident de voiture.</p>
+        <p>Le 30 septembre 2022, sa compagne Jackie donne naissance à leur premier enfant, un fils.</p>
+        <p class="note">Par respect pour la vie privée de ses proches, ce site ne publie aucune photo de sa famille.</p>
+      </div>
+    </section>
+
+    <section id="business" class="sec">
+      <h2><span class="num">05</span> Business &amp; jeux vidéo</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>SODMG</h3>
+          <p>Il fonde son label <strong>Stacks on Deck Entertainment (SODMG)</strong> en 2004. Le label, d'abord basé à Atlanta puis à Los Angeles à partir de 2012, a notamment compté Lil B et Riff Raff parmi ses artistes. En 2016, il annonce se séparer de tous les artistes du label ; en 2019, il re-signe Lil 100 et signe 24hrs.</p>
+        </article>
+        <article class="card">
+          <h3>Pionnier d'Internet</h3>
+          <p>Il fait partie des premiers rappeurs à utiliser YouTube, Myspace et les réseaux sociaux pour se faire connaître. Selon Wikipédia, « Crank That (Soulja Boy) » est le premier single à dépasser les trois millions de ventes numériques, et sa chaîne YouTube cumule environ 1,9 milliard de vues.</p>
+        </article>
+        <article class="card">
+          <h3>Producteur</h3>
+          <p>Il produit surtout avec FL Studio, pour lui-même et pour d'autres : « Get Silly » de V.I.C. (2007), « Marco Polo » de Bow Wow, « Wowzers » sur l'album de Lil Wayne (2013) et « Yasss Bish » de Nicki Minaj (2014). En 2016, Beyoncé reprend « Turn My Swag On » dans « Hold Up », ce qui lui vaut un crédit d'écriture sur <em>Lemonade</em>.</p>
+        </article>
+        <article class="card">
+          <h3>SouljaGame</h3>
+          <p>En décembre 2018, il sort la console <strong>SouljaGame</strong>, suivie d'autres modèles comme la Retro SouljaBoy Mini. Les consoles sont critiquées comme des émulateurs revendus trop cher, et il les retire de sa boutique fin décembre 2018 face à des menaces de poursuites de Nintendo. En 2019, au <em>Breakfast Club</em>, il affirme être « le premier rappeur de l'histoire » à sortir une console de jeux vidéo.</p>
+        </article>
+        <article class="card">
+          <h3>Mode</h3>
+          <p>En mars 2008, il lance sa ligne de vêtements <strong>S.O.D Clothing</strong>, puis sa propre version des chaussures « Yums ». En 2012 suivent la ligne « Ocean Gang » et la marque « BLVD. Supply », dont la boutique se trouve à Los Angeles.</p>
+        </article>
+        <article class="card">
+          <h3>Télé &amp; cinéma</h3>
+          <p>Un documentaire, <em>Soulja Boy: The Movie</em>, sort en 2011. Il joue dans la série <em>The Game</em> (2009) et fait partie du casting principal de <em>Love &amp; Hip Hop: Hollywood</em> (2014-2016). En 2022, il apparaît dans la série <em>Atlanta</em>, épisode « Crank Dat Killer ».</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="anecdotes" class="sec">
+      <h2><span class="num">06</span> Anecdotes &amp; records</h2>
+      <ul class="facts">
+        <li><span>🏆</span><p>« Crank That (Soulja Boy) » reste <strong>7 semaines non consécutives</strong> n°1 du Billboard Hot 100 en 2007.</p></li>
+        <li><span>💃</span><p>La danse « Crank That » devient un phénomène viral : des milliers de fans la reproduisent en vidéo sur YouTube.</p></li>
+        <li><span>📣</span><p>Son cri « <strong>Youuuuu!</strong> » est l'une de ses signatures sonores.</p></li>
+        <li><span>💎</span><p>En 2010, Forbes le classe 18<sup>e</sup> des rappeurs les mieux payés de l'année, avec 7 millions de dollars.</p></li>
+        <li><span>🎤</span><p>En 2019, ses punchlines du <em>Breakfast Club</em>, notamment contre Drake, deviennent des mèmes, et le #BigSouljaChallenge voit d'autres rappeurs imiter son coup de gueule.</p></li>
+        <li><span>🐉</span><p>Il adopte le surnom <strong>Big Draco</strong> (aussi écrit « Drako »), qui donne son nom aux albums <em>Young Drako</em>, <em>Big Draco</em> et <em>Draco Season</em>.</p></li>
+        <li><span>🎮</span><p>Fan de jeux vidéo, il donne à ses mixtapes des pochettes inspirées de <em>Naruto</em> ou <em>Super Mario Bros.</em></p></li>
+        <li><span>🎧</span><p>En décembre 2026, « Kiss Me Thru the Phone » dépasse <strong>1 milliard d'écoutes</strong> sur Spotify.</p></li>
+        <li><span>🏈</span><p>Le 3 décembre 2026, il se produit à la mi-temps d'un match Rams–Chiefs au SoFi Stadium, avec « Crank That » et « Turn My Swag On ».</p></li>
+        <li><span>🥇</span><p>Récompenses : BET Hip-Hop Award 2007 du « Best Hip-Hop Dance », et nomination aux Grammy Awards 2008 pour « Crank That ».</p></li>
+      </ul>
+    </section>
+
+    <section id="sources" class="sec">
+      <h2><span class="num">07</span> Sources</h2>
+      <ol class="sources">
+        {sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
+      </ol>
+      <p class="note">Les photos de la galerie proviennent de Wikimedia Commons et sont utilisées selon leurs licences libres, avec crédit de l'auteur.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-you">Youuuuu!</p>
+    <p>Site de fan non officiel</p>
+    <p class="foot-by">Fait par Dario Pinheiro</p>
+  </footer>
 </Base>
 
-<style>
-  .home-mail {
-    max-width: 420px;
-    margin: 0 auto;
-    padding: 48px 8px 32px;
-    text-align: center;
+<style is:global>
+  :root {
+    --bg: #050505;
+    --panel: #0e0e12;
+    --green: #39ff14;
+    --gold: #ffd23f;
+    --pink: #ff2bd6;
+    --cyan: #00e5ff;
+    --text: #f4f4f4;
+    --muted: #b9b9c3;
+    --display: "Bungee", Impact, "Arial Black", sans-serif;
+    --head: "Russo One", Impact, "Arial Black", sans-serif;
   }
-  .avatar {
-    width: 112px;
-    height: 112px;
-    margin: 0 auto 14px;
-    border-radius: 50%;
-    overflow: hidden;
-  }
-  .avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .home-crown { display: block; margin: 0 auto 14px; opacity: 0.9; }
-  h1 {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
     margin: 0;
-    font-size: 28px;
-    font-weight: 500;
-    letter-spacing: -0.04em;
-  }
-  .tag {
-    margin: 10px auto 28px;
-    color: var(--muted);
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 16px;
-    line-height: 1.45;
+    line-height: 1.6;
+    overflow-x: hidden;
   }
-  .home-mail :global(.newsletter) { text-align: left; }
-  .home-mail :global(.section-title) { text-align: center; }
-  .home-mail :global(.nl-text) { text-align: center; }
+  a { color: var(--cyan); }
+  img { max-width: 100%; height: auto; }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(57, 255, 20, 0.16), transparent 55%),
+      radial-gradient(ellipse at 90% 20%, rgba(255, 43, 214, 0.14), transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(255, 210, 63, 0.10), transparent 55%),
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: auto, auto, auto, 36px 36px, 36px 36px;
+  }
+</style>
+
+<style>
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px;
+    background: rgba(5, 5, 5, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 0 18px rgba(255, 210, 63, 0.25);
+  }
+  .logo {
+    flex: none; text-decoration: none; color: var(--gold);
+    font-family: var(--display); font-size: 15px; letter-spacing: 1px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .logo-sb {
+    display: inline-grid; place-items: center; width: 32px; height: 32px;
+    border-radius: 8px; background: var(--green); color: #000;
+    box-shadow: 0 0 12px var(--green);
+  }
+  .top nav {
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; padding-bottom: 2px;
+  }
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a {
+    flex: none; text-decoration: none; color: var(--text);
+    font-family: var(--head); font-size: 13px; text-transform: uppercase;
+    padding: 6px 10px; border: 1px solid #2a2a33; border-radius: 999px;
+    background: #111116;
+  }
+  .top nav a:hover, .top nav a:focus-visible { border-color: var(--green); color: var(--green); }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  .hero { text-align: center; padding: 36px 0 20px; }
+  .hero-kicker {
+    display: inline-block; margin: 0 0 12px; padding: 4px 12px;
+    font-family: var(--head); font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: #000; background: var(--gold); border-radius: 4px;
+    transform: rotate(-2deg);
+  }
+  .hero-title {
+    margin: 0; font-family: var(--display); font-weight: 400;
+    font-size: clamp(52px, 17vw, 128px); line-height: 0.95; text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .hero-title span { display: block; color: var(--green); text-shadow: 0 0 10px rgba(57,255,20,.8), 0 0 30px rgba(57,255,20,.45), 4px 4px 0 #0b3d00; }
+  .hero-title .gold { color: var(--gold); text-shadow: 0 0 10px rgba(255,210,63,.8), 0 0 30px rgba(255,210,63,.4), 4px 4px 0 #5a4300; }
+  .hero-you {
+    margin: 10px 0 6px; font-family: var(--display); font-size: clamp(26px, 8vw, 48px);
+    color: var(--pink); text-shadow: 0 0 14px rgba(255,43,214,.8);
+    transform: rotate(-3deg);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  .hero-you .bang { color: var(--cyan); }
+  @keyframes pulse { 0%, 100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(-3deg) scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .hero-you { animation: none; } }
+  .hero-sub { max-width: 520px; margin: 8px auto 18px; color: var(--muted); font-size: 17px; }
+  .hero-sub strong { color: var(--text); }
+  .hero-photo {
+    margin: 0 auto; max-width: 380px; padding: 6px;
+    background: linear-gradient(135deg, var(--gold), var(--green), var(--pink));
+    border-radius: 18px;
+    box-shadow: 0 0 30px rgba(255, 210, 63, 0.35);
+  }
+  .hero-photo img { display: block; width: 100%; border-radius: 13px; }
+  .hero-photo figcaption { font-size: 11px; color: #111; background: rgba(255,255,255,.85); border-radius: 0 0 12px 12px; padding: 3px 6px; margin-top: -4px; }
+  .hero-photo figcaption a { color: #111; }
+  .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0 8px; }
+  .btn {
+    text-decoration: none; font-family: var(--head); text-transform: uppercase; font-size: 15px;
+    padding: 12px 18px; border-radius: 10px; color: #000;
+  }
+  .btn-green { background: var(--green); box-shadow: 0 0 16px rgba(57,255,20,.6); }
+  .btn-gold { background: var(--gold); box-shadow: 0 0 16px rgba(255,210,63,.6); }
+  .ticker {
+    list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    padding: 0; margin: 22px 0 0;
+  }
+  .ticker li {
+    font-family: var(--head); font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
+    padding: 4px 10px; border-radius: 6px; border: 1px dashed var(--cyan); color: var(--cyan);
+  }
+
+  .sec { padding: 44px 0 8px; }
+  h2 {
+    margin: 0 0 20px; font-family: var(--display); font-weight: 400;
+    font-size: clamp(28px, 8vw, 46px); text-transform: uppercase; line-height: 1.1;
+    color: #fff; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    text-shadow: 0 0 12px rgba(255, 43, 214, 0.45);
+  }
+  h2 .num { color: var(--pink); font-size: 0.7em; }
+  h2::after { content: ""; flex: 1 1 60px; height: 3px; background: linear-gradient(90deg, var(--green), var(--gold), transparent); align-self: center; }
+  .sub-title {
+    margin: 28px 0 12px; font-family: var(--head); font-weight: 400; text-transform: uppercase;
+    font-size: 20px; color: var(--gold); letter-spacing: 1px;
+  }
+
+  .bio-grid { display: grid; gap: 20px; }
+  .infobox {
+    background: var(--panel); border: 2px solid var(--gold); border-radius: 14px;
+    padding: 14px; box-shadow: 0 0 20px rgba(255, 210, 63, 0.18);
+  }
+  .infobox-title { margin: 0 0 10px; text-align: center; font-family: var(--display); font-size: 22px; color: var(--gold); }
+  .infobox-img { display: block; width: 100%; border-radius: 10px; }
+  .infobox-cap { font-size: 11px; color: var(--muted); margin: 6px 0 10px; }
+  .infobox dl { margin: 0; display: grid; grid-template-columns: 1fr; gap: 2px; font-size: 14px; }
+  .infobox dt { font-family: var(--head); color: var(--green); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-top: 8px; }
+  .infobox dd { margin: 0; }
+  .sig { filter: invert(1); width: 140px; }
+
+  .prose p { margin: 0 0 14px; }
+  .prose h3 { margin: 24px 0 8px; font-family: var(--head); font-weight: 400; font-size: 20px; color: var(--green); }
+  .prose .lead { font-size: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid #26262f; border-radius: 14px; padding: 16px;
+  }
+
+  .tracks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .track {
+    display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center;
+    background: var(--panel); border: 1px solid #26262f; border-left: 4px solid var(--green);
+    border-radius: 10px; padding: 10px 12px;
+  }
+  .track-year { font-family: var(--display); color: var(--gold); font-size: 15px; }
+  .track-year.small { font-family: var(--head); font-size: 12px; max-width: 70px; }
+  .track-info { display: flex; flex-direction: column; min-width: 0; }
+  .track-info strong { font-size: 16px; }
+  .track-info small { color: var(--muted); font-size: 13px; }
+  .track-links { grid-column: 2; display: flex; gap: 8px; flex-wrap: wrap; }
+  .track-links a {
+    text-decoration: none; font-size: 12px; font-weight: 800; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--cyan); color: var(--cyan);
+  }
+
+  .albums { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .albums a {
+    display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--text);
+    background: linear-gradient(160deg, #14141a, #0b0b0e); border: 1px solid #2c2c36; border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .albums a:hover { border-color: var(--pink); }
+  .album-year { font-family: var(--display); font-size: 12px; color: var(--pink); }
+  .album-name { font-family: var(--head); font-size: 15px; }
+
+  .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .g-item { margin: 0; background: var(--panel); border: 1px solid #2c2c36; border-radius: 12px; overflow: hidden; }
+  .g-item.wide { grid-column: 1 / -1; }
+  .g-item img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .g-item.wide img { aspect-ratio: 4 / 3; }
+  .g-item figcaption { padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .g-cap { font-weight: 600; font-size: 13px; }
+  .g-credit { font-size: 11px; color: var(--muted); }
+
+  .videos { display: grid; gap: 14px; }
+  .video iframe { width: 100%; aspect-ratio: 16 / 9; border: 2px solid var(--green); border-radius: 12px; display: block; box-shadow: 0 0 16px rgba(57,255,20,.25); }
+  .video p { margin: 6px 0 0; font-family: var(--head); color: var(--gold); }
+
+  .cards { display: grid; gap: 12px; }
+  .cards .card h3 { margin: 0 0 6px; font-family: var(--head); font-weight: 400; color: var(--green); font-size: 19px; }
+  .cards .card p { margin: 0; }
+  .cards .card { border-top: 3px solid var(--pink); }
+
+  .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .facts li { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border: 1px solid #26262f; border-radius: 10px; padding: 10px 12px; }
+  .facts span { font-size: 22px; line-height: 1.3; }
+  .facts p { margin: 0; }
+
+  .sources { padding-left: 22px; }
+  .sources li { margin-bottom: 8px; }
+
+  .foot {
+    margin-top: 48px; padding: 28px 16px 36px; text-align: center;
+    border-top: 2px solid var(--gold); background: #08080a;
+  }
+  .foot p { margin: 4px 0; }
+  .foot-you { font-family: var(--display); font-size: 28px; color: var(--pink); text-shadow: 0 0 12px rgba(255,43,214,.7); }
+  .foot-by { color: var(--muted); font-size: 14px; }
+
+  @media (min-width: 760px) {
+    .hero-title span { display: inline; }
+    .bio-grid { grid-template-columns: 300px 1fr; align-items: start; }
+    .infobox { position: sticky; top: 76px; }
+    .albums { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .track { grid-template-columns: auto 1fr auto; }
+    .track-links { grid-column: auto; }
+  }
 </style>
