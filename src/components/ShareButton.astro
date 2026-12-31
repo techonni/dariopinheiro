@@ -1,0 +1,262 @@
+---
+const url = "https://dariopinheiro.com/";
+const title = "Soulja Boy Universe · Le site fan de Soulja Boy";
+const text = "🔥 Le site fan ultime de Soulja Boy : bio, sons, jeu Trap City, consoles et ses posts X. Youuuuu! 👑 — Dario fan";
+const full = text + " " + url;
+const e = encodeURIComponent;
+const xText = "🔥 Le site fan ultime de @souljaboy : bio, sons, jeu Trap City, consoles et ses posts X. Youuuuu! 👑 — Dario fan";
+const short = "🔥 Le site fan ultime de Soulja Boy. Youuuuu! 👑 — Dario fan";
+const reddit = "Le site fan ultime de Soulja Boy : bio, sons, jeu Trap City, consoles et ses posts X — Dario fan";
+
+const links = [
+  { name: "X", href: `https://twitter.com/intent/tweet?text=${e(xText)}&url=${e(url)}` },
+  { name: "WhatsApp", href: `https://wa.me/?text=${e(full)}` },
+  { name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${e(url)}` },
+  { name: "Telegram", href: `https://t.me/share/url?url=${e(url)}&text=${e(text)}` },
+  { name: "Reddit", href: `https://www.reddit.com/submit?url=${e(url)}&title=${e(reddit)}` },
+  { name: "Threads", href: `https://www.threads.net/intent/post?text=${e(full)}` },
+  { name: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}` },
+  { name: "E-mail", href: `mailto:?subject=${e("Soulja Boy Universe — Dario fan")}&body=${e("Salut !\n\n" + text + "\n\n" + url)}` },
+];
+const square = "/share/soulja-boy-carre-1080x1080.png";
+const story = "/share/soulja-boy-story-1080x1920.png";
+---
+
+<div class="sb-share" id="sb-share" data-url={url} data-title={title} data-text={text} data-short={short} data-square={square} data-story={story}>
+  <div class="sb-menu" id="sb-share-menu" role="dialog" aria-modal="false" aria-labelledby="sb-share-title" hidden>
+    <div class="sb-menu-head">
+      <p id="sb-share-title">Partager le site</p>
+      <button type="button" class="sb-close" id="sb-share-close" aria-label="Fermer le menu de partage">✕</button>
+    </div>
+    <p class="sb-preview">{text}</p>
+    <div class="sb-grid">
+      {links.map((l) => (
+        <a href={l.href} {...(l.name === "E-mail" ? {} : { target: "_blank", rel: "noopener noreferrer" })}>{l.name}</a>
+      ))}
+      <button type="button" id="sb-snapchat">Snapchat</button>
+      <button type="button" id="sb-copy">Copier le message</button>
+    </div>
+    <p class="sb-label">Instagram, TikTok et Snapchat</p>
+    <div class="sb-downloads">
+      <a href={square} download="soulja-boy-carre-1080x1080.png">Image carrée</a>
+      <a href={story} download="soulja-boy-story-1080x1920.png">Image story</a>
+    </div>
+    <p class="sb-status" id="sb-share-status" role="status" aria-live="polite"></p>
+  </div>
+  <button type="button" class="sb-fab" id="sb-share-btn" aria-label="Partager le site" aria-haspopup="dialog" aria-controls="sb-share-menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+      <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"></path>
+    </svg>
+    <span>Partager</span>
+  </button>
+  <button type="button" class="sb-more" id="sb-share-more" aria-label="Plus d’options de partage" aria-haspopup="dialog" aria-controls="sb-share-menu" hidden>⋯</button>
+</div>
+
+<script>
+  const root = document.getElementById("sb-share") as HTMLElement;
+  const btn = document.getElementById("sb-share-btn") as HTMLButtonElement;
+  const more = document.getElementById("sb-share-more") as HTMLButtonElement;
+  const menu = document.getElementById("sb-share-menu") as HTMLElement;
+  const close = document.getElementById("sb-share-close") as HTMLButtonElement;
+  const status = document.getElementById("sb-share-status") as HTMLElement;
+  const url = root.dataset.url!;
+  const title = root.dataset.title!;
+  const text = root.dataset.text!;
+  const short = root.dataset.short!;
+  const square = root.dataset.square!;
+  const story = root.dataset.story!;
+  let squareFile: File | null = null;
+  let loading: Promise<File | null> | null = null;
+  let sharing = false;
+  let opener: HTMLElement = btn;
+
+  async function loadFile(path: string): Promise<File | null> {
+    try {
+      const r = await fetch(path);
+      if (!r.ok) return null;
+      const blob = await r.blob();
+      return new File([blob], path.split("/").pop() || "soulja-boy.png", { type: "image/png" });
+    } catch {
+      return null;
+    }
+  }
+  function preload() {
+    if (!navigator.share || !navigator.canShare) return;
+    if (!loading) loading = loadFile(square).then((f) => { squareFile = f; if (!f) loading = null; return f; });
+  }
+  function canFiles(files: File[]) {
+    try { return !!navigator.canShare && navigator.canShare({ files }); } catch { return false; }
+  }
+  async function nativeShare(path: string) {
+    let file: File | null;
+    if (path === square) {
+      if (!squareFile) { preload(); file = loading ? await loading : null; } else file = squareFile;
+    } else {
+      file = await loadFile(path);
+    }
+    // Certains applis ignorent le champ url quand une image est jointe.
+    if (file && canFiles([file])) {
+      const data: ShareData = { title, text: text + " " + url, files: [file] };
+      await navigator.share(data);
+    } else {
+      await navigator.share({ title, text, url });
+    }
+  }
+  function openMenu(from: HTMLElement = btn) {
+    opener = from;
+    menu.hidden = false;
+    status.textContent = "";
+    btn.setAttribute("aria-expanded", "true");
+    close.focus({ preventScroll: true });
+  }
+  function closeMenu(restore = true) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    if (restore) opener.focus({ preventScroll: true });
+  }
+  async function copy(value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      const t = document.createElement("textarea");
+      t.value = value;
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
+      t.remove();
+      return ok;
+    }
+  }
+
+  if (typeof navigator.share === "function") {
+    more.hidden = false;
+    root.classList.add("has-native");
+  }
+  btn.addEventListener("pointerenter", preload, { once: true });
+  btn.addEventListener("pointerdown", preload, { once: true });
+  btn.addEventListener("touchstart", preload, { once: true, passive: true });
+  btn.addEventListener("focus", preload, { once: true });
+  window.addEventListener("load", () => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!conn?.saveData) window.setTimeout(preload, 3000);
+  });
+
+  btn.addEventListener("click", async () => {
+    if (!menu.hidden) { closeMenu(); return; }
+    if (typeof navigator.share === "function") {
+      if (sharing) return;
+      sharing = true;
+      try {
+        if (squareFile || !navigator.canShare) {
+          await nativeShare(square);
+        } else {
+          preload();
+          // Garde l'activation utilisateur : partage direct du lien si l'image n'est pas prête.
+          await navigator.share({ title, text, url });
+        }
+      } catch (err: any) {
+        if (err?.name !== "AbortError") openMenu();
+      } finally {
+        sharing = false;
+      }
+    } else {
+      openMenu();
+    }
+  });
+  more.addEventListener("click", () => menu.hidden ? openMenu(more) : closeMenu());
+  close.addEventListener("click", () => closeMenu());
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeMenu(); });
+  document.addEventListener("click", (ev) => {
+    if (!menu.hidden && !root.contains(ev.target as Node)) closeMenu(false);
+  });
+
+  document.getElementById("sb-copy")!.addEventListener("click", async () => {
+    const ok = await copy(text + " " + url);
+    status.textContent = ok ? "Message et lien copiés !" : url;
+  });
+  document.getElementById("sb-snapchat")!.addEventListener("click", async () => {
+    if (typeof navigator.share === "function") {
+      try {
+        if (squareFile && canFiles([squareFile])) {
+          await navigator.share({ title, text: short + " " + url, files: [squareFile] });
+        } else {
+          await navigator.share({ title, text: short, url });
+        }
+      } catch (err: any) {
+        if (err?.name !== "AbortError") status.textContent = "Télécharge l’image story pour la publier sur Snapchat.";
+      }
+    } else {
+      const ok = await copy(short + " " + url);
+      status.textContent = (ok ? "Message copié. " : "") + "Télécharge l’image story pour la publier sur Snapchat.";
+    }
+  });
+</script>
+
+<style>
+  .sb-share {
+    position: fixed;
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+  }
+  .sb-share [hidden] { display: none !important; }
+  .sb-fab, .sb-more {
+    min-height: 48px;
+    border: 2px solid #ffd23f;
+    background: #39ff14;
+    color: #000;
+    border-radius: 999px;
+    box-shadow: 0 0 16px rgba(57,255,20,.55), 0 4px 12px rgba(0,0,0,.7);
+    cursor: pointer;
+    font-family: "Russo One", Impact, sans-serif;
+  }
+  .sb-fab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 14px; text-transform: uppercase; }
+  .sb-more { width: 44px; padding: 0; background: #0e0e12; color: #ffd23f; font-size: 22px; line-height: 1; box-shadow: 0 4px 12px rgba(0,0,0,.7); }
+  .sb-fab:hover { background: #ffd23f; }
+  .sb-share button:focus-visible, .sb-share a:focus-visible { outline: 3px solid #00e5ff; outline-offset: 2px; }
+  .sb-menu {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    width: min(340px, calc(100vw - 24px));
+    max-height: calc(100vh - 110px);
+    max-height: calc(100dvh - 110px - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px;
+    background: #0e0e12;
+    color: #f4f4f4;
+    border: 2px solid #ffd23f;
+    border-radius: 16px;
+    box-shadow: 0 0 24px rgba(255,43,214,.4), 0 10px 30px rgba(0,0,0,.8);
+    box-sizing: border-box;
+  }
+  .sb-menu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sb-menu-head p { margin: 0; font-family: "Russo One", Impact, sans-serif; text-transform: uppercase; color: #ffd23f; font-size: 19px; }
+  .sb-close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #444; background: #08080a; color: #fff; font-size: 17px; cursor: pointer; }
+  .sb-preview { margin: 6px 0 12px; font-size: 13px; line-height: 1.45; color: #c8c8d0; }
+  .sb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sb-grid a, .sb-grid button, .sb-downloads a {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 44px; padding: 6px 8px; border-radius: 10px;
+    border: 1px solid #39ff14; background: #050505; color: #fff;
+    font: 600 14px Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer;
+  }
+  .sb-grid a:hover, .sb-grid button:hover { background: #13240d; color: #39ff14; }
+  .sb-label { margin: 14px 0 8px; color: #ff2bd6; font-family: "Russo One", Impact, sans-serif; font-size: 13px; text-transform: uppercase; }
+  .sb-downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sb-downloads a { background: #ffd23f; border-color: #ffd23f; color: #000; font-weight: 800; }
+  .sb-status { margin: 0; font-size: 13px; color: #39ff14; overflow-wrap: anywhere; }
+  .sb-status:not(:empty) { margin-top: 10px; }
+  @media (max-width: 380px) { .sb-fab { padding-inline: 11px; } }
+</style>

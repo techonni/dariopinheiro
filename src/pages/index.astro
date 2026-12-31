@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import ShareButton from "../components/ShareButton.astro";
 
 const title = "Soulja Boy Universe · Le site fan de Soulja Boy";
 const description =
@@ -119,7 +120,7 @@ const sources = [
 ];
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} home>
   <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="top">
@@ -392,6 +393,7 @@ const sources = [
     <p>Site de fan non officiel</p>
     <p class="foot-by">Fait par Dario Pinheiro</p>
   </footer>
+  <ShareButton />
 </Base>
 
 <style is:global>

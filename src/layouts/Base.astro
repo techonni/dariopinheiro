@@ -2,12 +2,22 @@
 interface Props {
   title: string;
   description: string;
+  shareDescription?: string;
   image?: string;
+  home?: boolean;
 }
 
-const { title, description, image = "/images/soulja/dope-cover.webp" } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const {
+  title,
+  description,
+  shareDescription = "Site de fan non officiel consacré à Soulja Boy : sa biographie, ses musiques, son jeu Trap City, ses consoles et ses posts X. Youuuuu! — Dario fan",
+  image = "/share/soulja-boy-1200x630.png",
+  home = false,
+} = Astro.props;
+const canonical = home ? "https://dariopinheiro.com/" : new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
+const xImageUrl = new URL("/share/soulja-boy-x-1200x675.png", Astro.site).href;
+const imageAlt = "Soulja Boy Universe — site de fan non officiel par Dario fan, avec une photo de Soulja Boy sur fond noir et des couleurs néon";
 ---
 
 <!doctype html>
@@ -20,14 +30,24 @@ const imageUrl = new URL(image, Astro.site).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/share/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Soulja Boy Universe" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={shareDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:secure_url" content={imageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={shareDescription} />
+    <meta name="twitter:image" content={xImageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
