@@ -79,6 +79,25 @@ const videos = [
   { id: "KTJVlJ25S8c", label: "Pretty Boy Swag" },
 ];
 
+const xPosts = [
+  { id: "2137599856852046185", date: "28 décembre 2026", text: "Uh oh, i got Unreal Engine now. Let's go #souljaboyvideogame" },
+  { id: "2137955167471341814", date: "29 décembre 2026", text: "Back in the office working on the game today. Will be live soon. Releasing on steam in 45 days ✅ game client going up for early beta testers today  let's work 🎮" },
+  { id: "2138056938411712699", date: "30 décembre 2026", text: "check out my new video game Soulja Boy: Trap City https://www.souljaboytrapcity.com give me your thoughts lol what should i add next" },
+  { id: "2138140791675461967", date: "30 décembre 2026", text: "We made @IGN 😩🔥" },
+  { id: "2138301938953314689", date: "30 décembre 2026", text: "Over 250 downloads on my new game thanks for the support https://www.souljaboytrapcity.com" },
+  { id: "2138333615738212734", date: "30 décembre 2026", text: "Would you play Soulja Boy: Trap City on PS5 & Xbox? got a good call yesterday" },
+  { id: "2138491357081772048", date: "31 décembre 2026", text: "Crank That Soulja Boy Emote" },
+];
+
+const consoles = [
+  { name: "SouljaGame (console de salon)", year: "2018", desc: "Console branchée sur la télé, vendue avec une manette inspirée de la DualShock et annoncée avec 800 jeux intégrés.", price: "199,99 $, en promotion à 149,99 $", src: "Polygon" },
+  { name: "SouljaGame (console portable)", year: "2018", desc: "Version portable annoncée avec 3 000 jeux intégrés.", price: "199,99 $, en promotion à 99,99 $", src: "Polygon" },
+  { name: "Retro SouljaBoy Mini et SouljaGame Fuze", year: "2018", desc: "Deux autres modèles annoncés le 15 décembre 2018 : l'un ressemble à une Game Boy, l'autre à une Xbox One ou une PS4.", price: "Fuze : 399,99 $ en promotion (prix relevé par thetechjot)", src: "Wikipédia, thetechjot" },
+  { name: "SouljaGame Handheld", year: "2019", desc: "Nouvelle portable lancée le 12 janvier 2019 sur le site SouljaWatch, au look proche d'une PlayStation Vita.", price: "Prix non vérifié", src: "Wikipédia" },
+  { name: "TRDR Pocket, Soulja Boy Edition", year: "2021", desc: "Portable issue d'un partenariat avec la société Go Games, de couleur « Fireball Red ».", price: "199,99 $", src: "thetechjot" },
+  { name: "SouljaGame Flip", year: "2025", desc: "Portable à clapet présentée en novembre 2025, décrite sur sa fiche comme « the ultimate handheld gaming console endorsed by Soulja Boy ».", price: "436,50 $ au lancement, puis 200 $", src: "GameSpot" },
+];
+
 const sources = [
   { label: "Wikipédia (français) — Soulja Boy", url: "https://fr.wikipedia.org/wiki/Soulja_Boy" },
   { label: "Wikipedia (anglais) — Soulja Boy", url: "https://en.wikipedia.org/wiki/Soulja_Boy" },
@@ -89,6 +108,14 @@ const sources = [
   { label: "DJRo — Soulja Boy Joins Exclusive Billion Stream Club, Drops 'DRIP 2' (23 décembre 2026)", url: "https://djro.com/2026/12/soulja-boy-joins-exclusive-billion-stream-club-drops-drip-2/" },
   { label: "That Grape Juice — Soulja Boy Celebrates 1 Billion Streams for 'Kiss Me Thru The Phone' (24 décembre 2026)", url: "https://thatgrapejuice.net/2026/12/soulja-boy-celebrates-1-billion-streams-for" },
   { label: "Wikimedia Commons — catégorie Soulja Boy (photos de la galerie)", url: "https://commons.wikimedia.org/wiki/Category:Soulja_Boy" },
+  { label: "X — compte officiel @souljaboy", url: "https://x.com/souljaboy" },
+  { label: "Site officiel du jeu — Soulja Boy: Trap City (SODMG Games, Unreal Engine 5, bêta en accès anticipé)", url: "https://souljaboytrapcity.com/" },
+  { label: "YouTube — Soulja Boy: Trap City | Official Game Trailer (chaîne souljaboytrapcity)", url: "https://www.youtube.com/watch?v=UHK-qXPtRow" },
+  { label: "GamingBible — GTA 6 players roast Soulja Boy 'rival' as free demo drops on PC (30 décembre 2026)", url: "https://www.gamingbible.com/news/gta-6-soulja-boy-rival-free-pc-demo-681190-20261230" },
+  { label: "Polygon — Soulja Boy's new handheld and console are just rebranded emulators (5 décembre 2018)", url: "https://www.polygon.com/2018/12/5/18127315/soulja-boy-handheld-console-emulator-souljagame/" },
+  { label: "IGN — Soulja Boy Stops Selling 'SouljaGame' Game Consoles (2 janvier 2019)", url: "https://www.ign.com/articles/2019/01/02/soulja-boy-stops-selling-souljagame-game-consoles" },
+  { label: "GameSpot — SouljaBoy's New Game Console Is A Rebranded Retroid Being Sold « Without Permission » (3 novembre 2025)", url: "https://www.gamespot.com/articles/souljaboys-new-game-console-is-a-rebranded-retroid-being-sold-without-permission/1100-6535896/" },
+  { label: "thetechjot — Soulja Boy Console: Every Model, Price and Scandal (23 décembre 2026)", url: "https://thetechjot.com/soulja-boy-console/" },
 ];
 ---
 
@@ -102,6 +129,9 @@ const sources = [
       <a href="#discographie">Discographie</a>
       <a href="#galerie">Galerie</a>
       <a href="#famille">Famille</a>
+      <a href="#posts-x">Posts X</a>
+      <a href="#jeu">Le jeu</a>
+      <a href="#consoles">Consoles</a>
       <a href="#business">Business</a>
       <a href="#anecdotes">Anecdotes</a>
       <a href="#sources">Sources</a>
@@ -291,6 +321,61 @@ const sources = [
         <li><span>🏈</span><p>Le 3 décembre 2026, il se produit à la mi-temps d'un match Rams–Chiefs au SoFi Stadium, avec « Crank That » et « Turn My Swag On ».</p></li>
         <li><span>🥇</span><p>Récompenses : BET Hip-Hop Award 2007 du « Best Hip-Hop Dance », et nomination aux Grammy Awards 2008 pour « Crank That ».</p></li>
       </ul>
+    </section>
+
+    <section id="posts-x" class="sec">
+      <h2><span class="num">08</span> Posts X</h2>
+      <p class="note">Quelques posts récents du compte officiel <a href="https://x.com/souljaboy" target="_blank" rel="noopener">@souljaboy</a> sur X, surtout autour de son jeu <em>Soulja Boy: Trap City</em>. Si un post ne s'affiche pas, le texte et le lien restent visibles.</p>
+      <div class="x-grid">
+        {xPosts.map((p) => (
+          <article class="x-card">
+            <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none">
+              <p lang="en">{p.text}</p>
+              <p class="x-fallback"><strong>Soulja Boy (@souljaboy)</strong> · {p.date} · <a href={`https://x.com/souljaboy/status/${p.id}`} target="_blank" rel="noopener">Voir le post sur X</a></p>
+            </blockquote>
+          </article>
+        ))}
+      </div>
+      <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    </section>
+
+    <section id="jeu" class="sec">
+      <h2><span class="num">09</span> Le jeu : Soulja Boy: Trap City</h2>
+      <div class="trailer">
+        <iframe src="https://www.youtube-nocookie.com/embed/UHK-qXPtRow" title="Soulja Boy: Trap City | Official Game Trailer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="trailer-cap">Bande-annonce officielle « Soulja Boy: Trap City | Official Game Trailer », publiée sur la chaîne YouTube <a href="https://www.youtube.com/@souljaboytrapcity" target="_blank" rel="noopener">souljaboytrapcity</a>. <a href="https://www.youtube.com/watch?v=UHK-qXPtRow" target="_blank" rel="noopener">Voir sur YouTube</a></p>
+      <div class="prose card game-card">
+        <p><strong>Soulja Boy: Trap City</strong> est le jeu vidéo façon GTA développé et annoncé par Soulja Boy fin décembre 2026. Lui-même a précisé sur X qu'il ne s'agissait pas d'une copie de GTA 6, mais d'un jeu dans l'esthétique de GTA.</p>
+        <p>Le jeu est édité par <strong>SODMG Games</strong> et réalisé avec <strong>Unreal Engine 5</strong>. Il se déroule à Atlanta : en mode Histoire, il faut retrouver des masters volés ; on peut aussi explorer la ville en monde ouvert (Free Roam) ou partir en tournée dans huit villes (World Tour).</p>
+        <p>Il est actuellement en <strong>bêta en accès anticipé</strong>, jouable gratuitement sur PC Windows. Le site officiel indique que le jeu complet est encore en développement, et Soulja Boy a annoncé une sortie sur Steam. Le jeu a aussi été présenté par des médias spécialisés comme GamingBible et IGN.</p>
+        <p><a class="btn btn-green" href="https://souljaboytrapcity.com/" target="_blank" rel="noopener">Site officiel du jeu</a></p>
+      </div>
+    </section>
+
+    <section id="consoles" class="sec">
+      <h2><span class="num">10</span> Consoles SouljaGame</h2>
+      <div class="prose">
+        <p>Depuis 2018, Soulja Boy vend des consoles de jeux vidéo rétro sous la marque <strong>SouljaGame</strong>. En voici les principaux modèles.</p>
+      </div>
+      <div class="cards consoles">
+        {consoles.map((c) => (
+          <article class="card">
+            <p class="console-year">{c.year}</p>
+            <h3>{c.name}</h3>
+            <p>{c.desc}</p>
+            <p class="console-price"><strong>Prix :</strong> {c.price}</p>
+            <p class="console-src">Source : {c.src}</p>
+          </article>
+        ))}
+      </div>
+      <div class="prose card game-card">
+        <h3>La controverse</h3>
+        <p>Ces consoles ont été critiquées parce qu'il s'agissait d'appareils d'émulation fabriqués par d'autres entreprises et revendus sous la marque SouljaGame. En 2018, Polygon a identifié les deux premiers modèles comme des appareils Anbernic, vendus moins cher directement par le fabricant. Fin décembre 2018, les consoles ont été retirées de la boutique, dans un contexte de menaces de poursuites attribuées à Nintendo, sans qu'une plainte soit confirmée.</p>
+        <p>En novembre 2025, la SouljaGame Flip a été présentée comme une Retroid Pocket Flip 2 revendue sous une autre marque. Retroid a déclaré à la presse qu'il n'existait aucun accord de licence et que Soulja Boy n'avait pas la permission de revendre ses produits sous sa propre marque.</p>
+        <h3>Disponibilité actuelle</h3>
+        <p>Fin décembre 2026, nous n'avons pas pu confirmer qu'une console SouljaGame était en vente : la boutique officielle de produits dérivés <a href="https://souljaboytellem.shop/" target="_blank" rel="noopener">souljaboytellem.shop</a> n'était pas joignable lors de notre vérification, et thetechjot indiquait le 23 décembre 2026 ne pouvoir confirmer aucun modèle en stock.</p>
+      </div>
     </section>
 
     <section id="sources" class="sec">
@@ -538,7 +623,29 @@ const sources = [
     .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .x-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .consoles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .track { grid-template-columns: auto 1fr auto; }
     .track-links { grid-column: auto; }
   }
+
+  .x-grid { display: grid; gap: 14px; }
+  .x-card { background: var(--panel); border: 1px solid #26262f; border-top: 3px solid var(--cyan); border-radius: 14px; padding: 12px; min-width: 0; }
+  .x-card blockquote { margin: 0; }
+  .x-card .twitter-tweet p[lang="en"] { margin: 0 0 8px; font-size: 16px; }
+  .x-fallback { margin: 0; font-size: 13px; color: var(--muted); }
+  .x-card .twitter-tweet-rendered + .x-fallback { display: none; }
+  .x-card iframe { max-width: 100% !important; }
+  .trailer { position: relative; width: 100%; border-radius: 16px; overflow: hidden; border: 3px solid var(--gold); box-shadow: 0 0 30px rgba(255, 210, 63, 0.35), 0 0 60px rgba(57, 255, 20, 0.15); background: #000; }
+  .trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  .trailer-cap { font-size: 13px; color: var(--muted); margin: 8px 0 16px; }
+  .game-card { margin-top: 14px; }
+  .game-card h3 { margin: 14px 0 6px; font-family: var(--head); font-weight: 400; font-size: 19px; color: var(--green); }
+  .game-card h3:first-child { margin-top: 0; }
+  .game-card .btn { display: inline-block; margin-top: 4px; }
+  .consoles { margin-top: 14px; }
+  .console-year { margin: 0; font-family: var(--display); font-size: 13px; color: var(--gold); }
+  .console-price { margin: 8px 0 0; font-size: 14px; }
+  .console-src { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .consoles .card h3 { margin-top: 2px; }
 </style>
