@@ -1,25 +1,25 @@
 ---
 const url = "https://dariopinheiro.com/";
-const title = "Soulja Boy Universe · Le site fan de Soulja Boy";
-const text = "🔥 Le site fan ultime de Soulja Boy : bio, sons, jeu Trap City, consoles et ses posts X. Youuuuu! 👑 — Dario fan";
+const title = "Billboard Hot 100 · Le classement des chansons aux États-Unis";
+const text = "🎵 Découvrez le classement Billboard Hot 100 de la semaine et écoutez les 100 chansons sur Apple Music. — Dario";
 const full = text + " " + url;
 const e = encodeURIComponent;
-const xText = "🔥 Le site fan ultime de @souljaboy : bio, sons, jeu Trap City, consoles et ses posts X. Youuuuu! 👑 — Dario fan";
-const short = "🔥 Le site fan ultime de Soulja Boy. Youuuuu! 👑 — Dario fan";
-const reddit = "Le site fan ultime de Soulja Boy : bio, sons, jeu Trap City, consoles et ses posts X — Dario fan";
+const xText = text;
+const short = "🎵 Le classement Billboard Hot 100 de la semaine, à écouter sur Apple Music. — Dario";
+const reddit = "Le classement Billboard Hot 100 de la semaine — Dario";
 
 const links = [
-  { name: "X", href: `https://twitter.com/intent/tweet?text=${e(xText)}&url=${e(url)}` },
-  { name: "WhatsApp", href: `https://wa.me/?text=${e(full)}` },
-  { name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${e(url)}` },
-  { name: "Telegram", href: `https://t.me/share/url?url=${e(url)}&text=${e(text)}` },
-  { name: "Reddit", href: `https://www.reddit.com/submit?url=${e(url)}&title=${e(reddit)}` },
-  { name: "Threads", href: `https://www.threads.net/intent/post?text=${e(full)}` },
-  { name: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}` },
-  { name: "E-mail", href: `mailto:?subject=${e("Soulja Boy Universe — Dario fan")}&body=${e("Salut !\n\n" + text + "\n\n" + url)}` },
+  { name: "X", href: "https://twitter.com/intent/tweet?text=" + e(xText) + "&url=" + e(url) },
+  { name: "WhatsApp", href: "https://wa.me/?text=" + e(full) },
+  { name: "Facebook", href: "https://www.facebook.com/sharer/sharer.php?u=" + e(url) },
+  { name: "Telegram", href: "https://t.me/share/url?url=" + e(url) + "&text=" + e(text) },
+  { name: "Reddit", href: "https://www.reddit.com/submit?url=" + e(url) + "&title=" + e(reddit) },
+  { name: "Threads", href: "https://www.threads.net/intent/post?text=" + e(full) },
+  { name: "LinkedIn", href: "https://www.linkedin.com/sharing/share-offsite/?url=" + e(url) },
+  { name: "E-mail", href: "mailto:?subject=" + e("Billboard Hot 100 — Dario") + "&body=" + e("Salut !\n\n" + text + "\n\n" + url) },
 ];
-const square = "/share/soulja-boy-carre-1080x1080.png";
-const story = "/share/soulja-boy-story-1080x1920.png";
+const square = "/share/billboard-hot-100-1200x630.png";
+const story = square;
 ---
 
 <div class="sb-share" id="sb-share" data-url={url} data-title={title} data-text={text} data-short={short} data-square={square} data-story={story}>
@@ -38,8 +38,7 @@ const story = "/share/soulja-boy-story-1080x1920.png";
     </div>
     <p class="sb-label">Instagram, TikTok et Snapchat</p>
     <div class="sb-downloads">
-      <a href={square} download="soulja-boy-carre-1080x1080.png">Image carrée</a>
-      <a href={story} download="soulja-boy-story-1080x1920.png">Image story</a>
+      <a href={square} download="billboard-hot-100-1200x630.png">Télécharger l’image</a>
     </div>
     <p class="sb-status" id="sb-share-status" role="status" aria-live="polite"></p>
   </div>
@@ -76,7 +75,7 @@ const story = "/share/soulja-boy-story-1080x1920.png";
       const r = await fetch(path);
       if (!r.ok) return null;
       const blob = await r.blob();
-      return new File([blob], path.split("/").pop() || "soulja-boy.png", { type: "image/png" });
+      return new File([blob], path.split("/").pop() || "billboard-hot-100.png", { type: "image/png" });
     } catch {
       return null;
     }
@@ -189,11 +188,11 @@ const story = "/share/soulja-boy-story-1080x1920.png";
           await navigator.share({ title, text: short, url });
         }
       } catch (err: any) {
-        if (err?.name !== "AbortError") status.textContent = "Télécharge l’image story pour la publier sur Snapchat.";
+        if (err?.name !== "AbortError") status.textContent = "Télécharge l’image pour la publier sur Snapchat.";
       }
     } else {
       const ok = await copy(short + " " + url);
-      status.textContent = (ok ? "Message copié. " : "") + "Télécharge l’image story pour la publier sur Snapchat.";
+      status.textContent = (ok ? "Message copié. " : "") + "Télécharge l’image pour la publier sur Snapchat.";
     }
   });
 </script>
@@ -207,56 +206,48 @@ const story = "/share/soulja-boy-story-1080x1920.png";
     display: flex;
     align-items: center;
     gap: 6px;
-    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-family: var(--font);
   }
   .sb-share [hidden] { display: none !important; }
   .sb-fab, .sb-more {
     min-height: 48px;
-    border: 2px solid #ffd23f;
-    background: #39ff14;
-    color: #000;
+    border: 1px solid #171326;
+    background: #d8f96b;
+    color: #171326;
     border-radius: 999px;
-    box-shadow: 0 0 16px rgba(57,255,20,.55), 0 4px 12px rgba(0,0,0,.7);
+    box-shadow: 0 8px 24px rgba(23,19,38,.3);
     cursor: pointer;
-    font-family: "Russo One", Impact, sans-serif;
+    font-family: var(--font);
   }
-  .sb-fab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 14px; text-transform: uppercase; }
-  .sb-more { width: 44px; padding: 0; background: #0e0e12; color: #ffd23f; font-size: 22px; line-height: 1; box-shadow: 0 4px 12px rgba(0,0,0,.7); }
-  .sb-fab:hover { background: #ffd23f; }
-  .sb-share button:focus-visible, .sb-share a:focus-visible { outline: 3px solid #00e5ff; outline-offset: 2px; }
+  .sb-fab { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; font-size: 14px; font-weight: 750; }
+  .sb-more { width: 44px; padding: 0; background: #fff; color: #171326; font-size: 22px; line-height: 1; border-color:#ded8ce; }
+  .sb-fab:hover { background: #e6ff91; }
   .sb-menu {
-    position: absolute;
-    right: 0;
-    bottom: calc(100% + 10px);
+    position: absolute; right: 0; bottom: calc(100% + 10px);
     width: min(340px, calc(100vw - 24px));
     max-height: calc(100vh - 110px);
     max-height: calc(100dvh - 110px - env(safe-area-inset-bottom, 0px));
-    overflow-y: auto;
+    overflow-y: auto; overscroll-behavior: touch;
     overscroll-behavior: contain;
-    padding: 14px;
-    background: #0e0e12;
-    color: #f4f4f4;
-    border: 2px solid #ffd23f;
-    border-radius: 16px;
-    box-shadow: 0 0 24px rgba(255,43,214,.4), 0 10px 30px rgba(0,0,0,.8);
-    box-sizing: border-box;
+    padding: 16px; background: #fff; color: #191622;
+    border: 1px solid #e8e3da; border-radius: 20px;
+    box-shadow: 0 18px 50px rgba(23,19,38,.28);
   }
-  .sb-menu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .sb-menu-head p { margin: 0; font-family: "Russo One", Impact, sans-serif; text-transform: uppercase; color: #ffd23f; font-size: 19px; }
-  .sb-close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #444; background: #08080a; color: #fff; font-size: 17px; cursor: pointer; }
-  .sb-preview { margin: 6px 0 12px; font-size: 13px; line-height: 1.45; color: #c8c8d0; }
-  .sb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sb-menu-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .sb-menu-head p { font-weight:750; color:#191622; font-size:19px; letter-spacing:-.03em; }
+  .sb-close { width:40px; height:40px; border-radius:50%; border:0; background:#f4f1ea; color:#191622; font-size:17px; cursor:pointer; }
+  .sb-preview { margin:6px 0 12px; font-size:13px; line-height:1.45; color:#6d6775; }
+  .sb-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
   .sb-grid a, .sb-grid button, .sb-downloads a {
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    min-height: 44px; padding: 6px 8px; border-radius: 10px;
-    border: 1px solid #39ff14; background: #050505; color: #fff;
-    font: 600 14px Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    min-height:44px; padding:6px 8px; border-radius:12px;
+    border:1px solid #e8e3da; background:#faf8f4; color:#191622;
+    font:600 14px var(--font); text-decoration:none; cursor:pointer;
   }
-  .sb-grid a:hover, .sb-grid button:hover { background: #13240d; color: #39ff14; }
-  .sb-label { margin: 14px 0 8px; color: #ff2bd6; font-family: "Russo One", Impact, sans-serif; font-size: 13px; text-transform: uppercase; }
-  .sb-downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .sb-downloads a { background: #ffd23f; border-color: #ffd23f; color: #000; font-weight: 800; }
-  .sb-status { margin: 0; font-size: 13px; color: #39ff14; overflow-wrap: anywhere; }
-  .sb-status:not(:empty) { margin-top: 10px; }
-  @media (max-width: 380px) { .sb-fab { padding-inline: 11px; } }
+  .sb-grid a:hover,.sb-grid button:hover { background:#171326; color:#fff; }
+  .sb-label { margin:14px 0 8px; color:#6d6775; font-size:12px; font-weight:650; }
+  .sb-downloads { display:grid; grid-template-columns:1fr; }
+  .sb-downloads a { background:#171326; border-color:#171326; color:#fff; }
+  .sb-status { margin:0; font-size:13px; color:#087a50; overflow-wrap:anywhere; }
+  .sb-status:not(:empty) { margin-top:10px; }
 </style>

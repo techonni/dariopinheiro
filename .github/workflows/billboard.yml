@@ -1,0 +1,71 @@
+name: Mise à jour Billboard Hot 100
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: billboard-hot-100
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configurer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install beautifulsoup4==4.13.4
+          npm ci
+
+      - name: Mettre à jour le classement
+        env:
+          TZ: UTC
+        run: python scripts/update-billboard.py
+
+      - name: Vérifier et publier les changements
+        run: |
+          git add -- src/data/billboard.json src/data/apple-music.json
+          if git diff --cached --quiet; then
+            npm run build
+            echo "Aucun changement à publier."
+            exit 0
+          fi
+          npm run build
+          git -c user.name="Dario Pinheiro" -c user.email="bot@zunrel.invalid" \
+            commit --author="Dario Pinheiro <bot@zunrel.invalid>" \
+            -m "Mise à jour quotidienne du Billboard Hot 100"
+
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Échec du push, nouvelle tentative après récupération de main."
+            git fetch origin main
+            git -c user.name="Dario Pinheiro" -c user.email="bot@zunrel.invalid" rebase origin/main
+            sleep 2
+          done
+          exit 1
