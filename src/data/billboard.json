@@ -1202,10 +1202,10 @@
       "peak": 91,
       "weeks": 6,
       "movement": "reentry",
-      "appleMusic": "https://music.apple.com/fr/search?term=Worth%20Your%20Wild%20Russell%20Dickerson",
-      "appleMatch": false,
+      "appleMusic": "https://music.apple.com/fr/album/worth-your-wild/1818419691?i=1818419958",
+      "appleMatch": true,
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2f/c0/56/2fc05686-f90d-c7da-4248-fd911e7c2288/196873254975.jpg/300x300bb.jpg"
     }
   ],
-  "updatedAt": "2027-01-01T00:56:05+00:00"
+  "updatedAt": "2027-01-01T00:58:10+00:00"
 }
