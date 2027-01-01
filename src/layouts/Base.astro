@@ -1,50 +1,45 @@
 ---
 import "@fontsource-variable/geist";
-import "../styles/chart.css";
-import ShareButton from "../components/ShareButton.astro";
+import "../styles/screw.css";
 
 interface Props {
-  title: string;
-  description: string;
-  home?: boolean;
+  title?: string;
+  description?: string;
 }
-const { title, description, home = false } = Astro.props;
-const canonical = home ? "https://dariopinheiro.com/" : new URL(Astro.url.pathname, Astro.site).href;
-const imageUrl = "https://dariopinheiro.com/share/billboard-hot-100-1200x630.png";
-const imageAlt = "Billboard Hot 100 — les 100 chansons les plus populaires aux États-Unis, à écouter sur Apple Music. Par Dario.";
+const {
+  title = "Dario · ma passion pour DJ Screw",
+  description = "dariopinheiro.com, ma passion pour DJ Screw : musiques préférées et photos de DJ Screw et de la Screwed Up Click.",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const share = new URL("/share/dario-dj-screw-1200x630.png", Astro.site);
 ---
 <!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#171326" />
-  <title>{title}</title>
-  <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Billboard Hot 100 · Dario" />
-  <meta property="og:locale" content="fr_FR" />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={imageUrl} />
-  <meta property="og:image:secure_url" content={imageUrl} />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content={imageAlt} />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={imageUrl} />
-  <meta name="twitter:image:alt" content={imageAlt} />
-</head>
-<body>
-  <slot />
-  <ShareButton />
-  <script is:inline type="module" defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "27e3335e04134650bc746cdb8b005364"}'></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0c1230" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="dariopinheiro.com" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={share} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dario, ma passion pour DJ Screw" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={share} />
+  </head>
+  <body>
+    <slot />
+  </body>
 </html>

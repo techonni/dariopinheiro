@@ -1,200 +1,172 @@
 ---
 import Base from "../layouts/Base.astro";
-import chart from "../data/billboard.json";
-
-const week = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(chart.week + "T00:00:00Z")).replace(/^1 /,"1er ");
-const updated = new Date(chart.updatedAt);
-const updatedDay = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Brussels" }).format(updated).replace(/^1 /,"1er ");
-const updatedTime = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Brussels" }).format(updated);
-const first = chart.entries[0];
-const podium = chart.entries.slice(1, 3);
-const entries = chart.entries;
-const newCount = entries.filter(e => e.movement === "new").length;
-const upCount = entries.filter(e => e.movement === "up").length;
-
-function moveLabel(e: typeof first) {
-  if (e.movement === "new") return "Nouveau";
-  if (e.movement === "reentry") return "Retour";
-  if (e.movement === "up" && e.lastWeek != null) return String(e.lastWeek - e.rank);
-  if (e.movement === "down" && e.lastWeek != null) return String(e.rank - e.lastWeek);
-  return "";
-}
-function moveA11y(e: typeof first) {
-  if (e.movement === "new") return "Nouvelle entrée";
-  if (e.movement === "reentry") return "Retour dans le classement";
-  if (e.movement === "up" && e.lastWeek != null) return "En hausse de " + (e.lastWeek - e.rank) + " place(s)";
-  if (e.movement === "down" && e.lastWeek != null) return "En baisse de " + (e.rank - e.lastWeek) + " place(s)";
-  if (e.movement === "same") return "Position inchangée";
-  return "Évolution inconnue";
-}
-const arrows: Record<string,string> = { up: "▲", down: "▼", same: "—", unknown: "–" };
-const description = "Le classement Billboard Hot 100 mis à jour : les 100 chansons les plus populaires aux États-Unis, à écouter sur Apple Music. — Dario";
+import Mascot from "../components/Mascot.astro";
+import Badge from "../components/Badge.astro";
+import ShareButton from "../components/ShareButton.astro";
+import photos from "../data/photos.json";
+import tracks from "../data/tracks.json";
 ---
-<Base title="Billboard Hot 100 · Le classement des chansons aux États-Unis" description={description} home>
+<Base>
   <header class="top">
-    <div class="wrap top-inner">
-      <a class="logo" href="/" aria-label="Hot 100, accueil">
-        <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span>HOT<span class="logo-num">100</span></span>
-      </a>
-      <nav aria-label="Navigation principale">
-        <a href="#podium">Podium</a>
-        <a href="#classement">Classement</a>
-        <a href="#a-propos">À propos</a>
-      </nav>
-    </div>
+    <a class="logo" href="/" aria-label="dariopinheiro.com, accueil">
+      <Mascot class="logo-skull" />
+      <span>dariopinheiro<span class="logo-tld">.com</span></span>
+    </a>
   </header>
 
-  <main id="top">
-    <section class="hero" id="podium">
-      <div class="wrap">
-        <div class="hero-main">
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="dot"></span> Le classement musical des États-Unis</p>
-            <h1>Billboard<br /><em>Hot 100.</em></h1>
-            <p class="intro">Les 100 chansons qui font l’actualité de la musique. Découvrez le classement et écoutez chaque titre sur Apple Music.</p>
-            <div class="dates">
-              <p><strong>Semaine du <time datetime={chart.week}>{week}</time></strong></p>
-              <p>Mis à jour le <time datetime={chart.updatedAt}>{updatedDay} à {updatedTime}</time> (heure de Bruxelles)</p>
-            </div>
-            {chart.source.fallback && <p class="fallback">Source de secours : les données proviennent du miroir <a href={chart.source.url} target="_blank" rel="noopener noreferrer">{chart.source.name}</a>, Billboard étant momentanément indisponible.</p>}
-          </div>
-
-          <article class="number-one">
-            <a class="one-cover" href={first.appleMusic} target="_blank" rel="noopener noreferrer" aria-label={"Écouter " + first.title + " de " + first.artist + " sur Apple Music"}>
-              {first.cover ? <img src={first.cover} alt={"Pochette de " + first.title} width="300" height="300" fetchpriority="high" /> : <span class="cover-empty">♪</span>}
-              <span class="one-badge">N° 1</span>
-            </a>
-            <div class="one-info">
-              <p class="one-kicker">Numéro un de la semaine</p>
-              <h2>{first.title}</h2>
-              <p class="one-artist">{first.artist}</p>
-              <a class="listen-full" href={first.appleMusic} target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-                Écouter sur Apple Music
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="runners">
-          {podium.map(e => (
-            <a class="runner" href={e.appleMusic} target="_blank" rel="noopener noreferrer" aria-label={"N° " + e.rank + " : " + e.title + " de " + e.artist + ", écouter sur Apple Music"}>
-              <span class="runner-rank">0{e.rank}</span>
-              <span class="runner-cover">{e.cover ? <img src={e.cover} alt="" width="72" height="72" /> : <span class="cover-empty">♪</span>}</span>
-              <span class="runner-text"><strong>{e.title}</strong><span>{e.artist}</span></span>
-              <span class="runner-play" aria-hidden="true">↗</span>
-            </a>
-          ))}
+  <main>
+    <section class="hero" aria-labelledby="hero-name">
+      <img class="hero-photo" src="/images/dario-voiture.webp" width="832" height="1248" alt="Dario assis dans une voiture, la nuit" fetchpriority="high" />
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <h1 id="hero-name">Dario <Badge kind="skull" /></h1>
+        <p class="hero-sub">Ma passion pour DJ Screw</p>
+        <div class="hero-actions">
+          <a class="round" href="#musiques" aria-label="Écouter mes musiques préférées">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          </a>
+          <a class="round" href="#galerie" aria-label="Voir la galerie photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="8.2" r="1" fill="currentColor"/></svg>
+          </a>
+          <a class="round" href="#musiques" aria-label="Aller aux morceaux préférés">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4.6 2.1 4.4 4.8.6-3.5 3.3.9 4.8L12 15.4 7.7 17.7l.9-4.8-3.5-3.3 4.8-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="wrap chart" id="classement" aria-labelledby="chart-title">
+    <section class="block" id="musiques" aria-labelledby="musiques-title">
       <div class="section-head">
-        <div>
-          <p class="section-kicker">De la première à la centième place</p>
-          <h2 id="chart-title">Le classement complet</h2>
-        </div>
-        <p class="section-date">Semaine du {week}</p>
+        <h2 id="musiques-title">Mes musiques préférées</h2>
+        <span class="head-badges"><Badge kind="skull" /><Badge kind="cup" /></span>
       </div>
-
-      <div class="controls">
-        <label class="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <span class="sr">Rechercher un titre ou un artiste</span>
-          <input id="search" type="search" placeholder="Rechercher un titre ou un artiste…" autocomplete="off" />
-        </label>
-        <div class="filters" role="group" aria-label="Filtrer le classement">
-          <button type="button" data-filter="all" aria-pressed="true">Tout <span>100</span></button>
-          <button type="button" data-filter="up" aria-pressed="false">En hausse <span>{upCount}</span></button>
-          <button type="button" data-filter="new" aria-pressed="false">Nouveautés <span>{newCount}</span></button>
-        </div>
-      </div>
-
-      <div class="table">
-        <div class="table-head" aria-hidden="true">
-          <span>#</span><span></span><span>Titre et artiste</span><span>Évolution</span>
-          <span title="Semaine dernière">S. dernière</span><span>Meilleure</span><span>Semaines</span><span>Écouter</span>
-        </div>
-        <ol class="songs">
-          {entries.map(e => (
-            <li class="song" data-song data-movement={e.movement} data-search={e.title + " " + e.artist}>
-              <span class="rank">{e.rank}</span>
-              <a class="cover" href={e.appleMusic} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                {e.cover ? <img src={e.cover} alt="" width="64" height="64" loading="lazy" decoding="async" /> : <span class="cover-empty">♪</span>}
-              </a>
-              <div class="info">
-                <a class="song-title" href={e.appleMusic} target="_blank" rel="noopener noreferrer" title={"Écouter " + e.title + " sur Apple Music"}>{e.title}</a>
-                <span class="artist">{e.artist}</span>
-              </div>
-              <span class={"move move-" + e.movement} title={moveA11y(e)}>
-                <span class="sr">{moveA11y(e)}</span>
-                <span aria-hidden="true">{arrows[e.movement] || ""} {moveLabel(e)}</span>
+      <p class="lede">Le classement de DJ Screw, version chopped and screwed.</p>
+      <ol class="tracks">
+        {tracks.map((t) => (
+          <li class="track">
+            <span class="rank">{t.n}</span>
+            <a class="track-main" href={t.url} target="_blank" rel="noopener noreferrer">
+              <img src={t.cover} width="56" height="56" alt="" loading="lazy" />
+              <span class="track-text">
+                <span class="track-title">{t.title} {t.badge === "skull" && <Badge kind="skull" />}{t.badge === "cup" && <Badge kind="cup" />}</span>
+                <span class="track-album">{t.detail} · {t.album}</span>
               </span>
-              <div class="stats">
-                <span class="stat"><small><abbr title="Semaine dernière">Préc.</abbr></small><b>{e.lastWeek ?? "–"}</b></span>
-                <span class="stat"><small>Meilleure</small><b>{e.peak ?? "–"}</b></span>
-                <span class="stat"><small>Semaines</small><b>{e.weeks ?? "–"}</b></span>
-              </div>
-              <a class="listen" href={e.appleMusic} target="_blank" rel="noopener noreferrer" aria-label={"Écouter " + e.title + " de " + e.artist + " sur Apple Music"} title={e.appleMatch ? "Écouter sur Apple Music" : "Rechercher sur Apple Music"}>
-                <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-                <span>Apple Music</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-        <p class="empty" id="empty" hidden>Aucun titre ne correspond à votre recherche.</p>
+            </a>
+            <button class="preview" type="button" data-preview={t.preview} aria-label={"Écouter un extrait de " + t.title}>
+              <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zm6.6 0H17v14h-3.4z" fill="currentColor"/></svg>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <audio id="preview-audio" preload="none"></audio>
+    </section>
+
+    <div class="divider" aria-hidden="true"><Mascot class="divider-skull" /></div>
+
+    <section class="block gallery-block" id="galerie" aria-labelledby="galerie-title">
+      <div class="section-head">
+        <h2 id="galerie-title">DJ Screw &amp; la Screwed Up Click</h2>
+        <Badge kind="skull" />
       </div>
-      <p class="result-count" id="result-count" aria-live="polite">100 titres</p>
-      <p class="legend">« S. dernière » : position de la semaine précédente. « Meilleure » : meilleure position atteinte. « Semaines » : nombre de semaines dans le classement.</p>
+      <p class="lede">Photos libres, à faire défiler. Touchez une image pour lire son histoire.</p>
+      <div class="carousel" tabindex="0" aria-label="Galerie photo horizontale">
+        {photos.map((p, i) => (
+          <button class="card" type="button" data-photo={i} aria-haspopup="dialog">
+            <span class="card-img"><img src={p.src} width={p.w} height={p.h} alt={p.alt} loading="lazy" /></span>
+            <span class="card-cap">{p.caption}</span>
+          </button>
+        ))}
+      </div>
     </section>
   </main>
 
-  <footer id="a-propos">
-    <div class="wrap footer-inner">
-      <div>
-        <a class="logo" href="/"><span>HOT<span class="logo-num">100</span></span></a>
-        <p>Le Billboard Hot 100 classe les chansons aux États-Unis selon les écoutes en streaming, les diffusions radio et les ventes. Cette page est vérifiée automatiquement chaque jour.</p>
-        <p>Source : <a href={chart.source.url} target="_blank" rel="noopener noreferrer">{chart.source.name}</a> · <a href="https://www.billboard.com/charts/hot-100/" target="_blank" rel="noopener noreferrer">Voir le classement original sur Billboard</a></p>
-      </div>
-      <div class="footer-right">
-        <p>Site indépendant, non affilié à Billboard ni à Apple.</p>
-        <p>Fait par Dario Pinheiro</p>
-        <a href="#top">Retour en haut ↑</a>
+  <footer class="foot">
+    <Mascot class="foot-skull" />
+    <p>Site personnel d’un fan de DJ Screw.</p>
+    <p class="foot-badges"><Badge kind="skull" /><Badge kind="cup" /> <span>dariopinheiro.com</span></p>
+    <details class="credits">
+      <summary>Crédits photo</summary>
+      <ul>
+        {photos.map((p) => (
+          <li><a href={p.source} target="_blank" rel="noopener noreferrer">{p.caption}</a> — {p.credit}, <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a></li>
+        ))}
+      </ul>
+    </details>
+  </footer>
+
+  <dialog class="sheet" id="photo-sheet" aria-labelledby="sheet-title">
+    <div class="sheet-card">
+      <button class="sheet-close" type="button" aria-label="Fermer">×</button>
+      <img id="sheet-img" alt="" />
+      <div class="sheet-body">
+        <h2 id="sheet-title"></h2>
+        <p id="sheet-story"></p>
+        <p class="sheet-credit" id="sheet-credit"></p>
       </div>
     </div>
-  </footer>
+  </dialog>
+
+  <ShareButton />
 </Base>
 
-<script>
-  const input = document.getElementById("search") as HTMLInputElement;
-  const buttons = [...document.querySelectorAll("[data-filter]")] as HTMLButtonElement[];
-  const songs = [...document.querySelectorAll("[data-song]")] as HTMLElement[];
-  const empty = document.getElementById("empty") as HTMLElement;
-  const count = document.getElementById("result-count") as HTMLElement;
-  let filter = "all";
-  const normalize = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-
-  function apply() {
-    const words = normalize(input.value).split(/\s+/).filter(Boolean);
-    let visible = 0;
-    for (const song of songs) {
-      const hay = normalize(song.dataset.search || "");
-      const show = (filter === "all" || song.dataset.movement === filter) && words.every(w => hay.includes(w));
-      song.hidden = !show;
-      if (show) visible++;
-    }
-    empty.hidden = visible !== 0;
-    count.textContent = visible + (visible > 1 ? " titres" : " titre");
+<script define:vars={{ photos }}>
+  const audio = document.getElementById("preview-audio");
+  const buttons = [...document.querySelectorAll(".preview")];
+  function reset() {
+    buttons.forEach((b) => b.classList.remove("is-playing"));
   }
-  input?.addEventListener("input", apply);
-  buttons.forEach(b => b.addEventListener("click", () => {
-    filter = b.dataset.filter || "all";
-    buttons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    apply();
-  }));
-  document.querySelectorAll("img").forEach(img => {
-    img.addEventListener("error", () => { img.style.visibility = "hidden"; });
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const src = btn.getAttribute("data-preview");
+      if (!src || !audio) return;
+      if (btn.classList.contains("is-playing")) {
+        audio.pause();
+        reset();
+        return;
+      }
+      reset();
+      audio.src = src;
+      try {
+        await audio.play();
+        btn.classList.add("is-playing");
+      } catch {
+        reset();
+      }
+    });
+  });
+  audio?.addEventListener("ended", reset);
+
+  const sheet = document.getElementById("photo-sheet");
+  const img = document.getElementById("sheet-img");
+  const title = document.getElementById("sheet-title");
+  const story = document.getElementById("sheet-story");
+  const credit = document.getElementById("sheet-credit");
+  document.querySelectorAll("[data-photo]").forEach((card) => {
+    card.addEventListener("click", () => {
+      const p = photos[Number(card.getAttribute("data-photo"))];
+      if (!p || !sheet) return;
+      img.src = p.src;
+      img.alt = p.alt;
+      title.textContent = p.title;
+      story.textContent = p.story;
+      credit.innerHTML = "";
+      const a = document.createElement("a");
+      a.href = p.source;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = p.credit;
+      const lic = document.createElement("a");
+      lic.href = p.licenseUrl;
+      lic.target = "_blank";
+      lic.rel = "noopener noreferrer";
+      lic.textContent = p.license;
+      credit.append("Photo : ", a, " · ", lic, " · ", p.date);
+      sheet.showModal();
+    });
+  });
+  sheet?.querySelector(".sheet-close")?.addEventListener("click", () => sheet.close());
+  sheet?.addEventListener("click", (e) => {
+    if (e.target === sheet) sheet.close();
   });
 </script>
