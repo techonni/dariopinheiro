@@ -1,22 +1,10 @@
 ---
-interface Props { kind: "skull" | "cup"; label?: string }
+interface Props { kind: "cup"; label?: string }
 const { kind, label } = Astro.props;
-const text = label ?? (kind === "skull" ? "Mascotte crâne" : "Double cup au sirop mauve");
+const text = label ?? "Double cup au sirop mauve";
 ---
 <span class={"badge badge-" + kind} title={text} aria-label={text} role="img">
-  {kind === "skull" ? (
-    <svg viewBox="0 0 28 28" aria-hidden="true">
-      <circle cx="14" cy="14" r="14" fill="#5b3ec4"/>
-      <g transform="translate(5.4 3.4) scale(0.142)">
-        <path fill="#f7f1ff" d="M60 8c-26 0-44 18-44 42 0 14 6 24 14 31 3 3 4 7 4 12v9c0 6 4 10 10 10h4v8c0 4 3 7 7 7h10c4 0 7-3 7-7v-8h4c6 0 10-4 10-10v-9c0-5 1-9 4-12 8-7 14-17 14-31C104 26 86 8 60 8z"/>
-        <ellipse cx="42" cy="62" rx="13" ry="15" fill="#24185a"/>
-        <circle cx="78" cy="62" r="15" fill="#efe8ff" stroke="#f0d36a" stroke-width="3"/>
-        <line x1="78" y1="62" x2="78" y2="54" stroke="#c43d6a" stroke-width="3" stroke-linecap="round"/>
-        <line x1="78" y1="62" x2="85" y2="66" stroke="#2a2158" stroke-width="2.6" stroke-linecap="round"/>
-      </g>
-    </svg>
-  ) : (
-    <svg viewBox="0 0 28 28" aria-hidden="true">
+  <svg viewBox="0 0 28 28" aria-hidden="true">
       <circle cx="14" cy="14" r="14" fill="#5b3ec4"/>
       <path d="M8.5 11.5h13.8l-2.6 12.2c-.3 1.2-2 1.8-4.3 1.8s-4-.6-4.3-1.8z" fill="#c9bcec" stroke="#24185a" stroke-width=".8" stroke-linejoin="round"/>
       <path d="M5.5 5.5h14.5l-2.7 16.2c-.3 1.5-1.8 2-4.55 2s-4.25-.5-4.55-2z" fill="#fff"/>
@@ -25,5 +13,4 @@ const text = label ?? (kind === "skull" ? "Mascotte crâne" : "Double cup au sir
       <ellipse cx="12.75" cy="5.6" rx="5.7" ry="1.7" fill="#9d27d9"/>
       <path d="M15 6.3c1.2.2 2.5-.3 3.1-.9l-.3 4.2c0 1.8-2 1.8-2 .1z" fill="#9d27d9"/>
     </svg>
-  )}
 </span>

@@ -1,25 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
-import Mascot from "../components/Mascot.astro";
 import Badge from "../components/Badge.astro";
 import ShareButton from "../components/ShareButton.astro";
 import photos from "../data/photos.json";
 import tracks from "../data/tracks.json";
 ---
 <Base>
-  <header class="top">
-    <a class="logo" href="/" aria-label="dariopinheiro.com, accueil">
-      <Mascot class="logo-skull" />
-      <span>dariopinheiro<span class="logo-tld">.com</span></span>
-    </a>
-  </header>
-
   <main>
     <section class="hero" aria-labelledby="hero-name">
       <img class="hero-photo" src="/images/dario-voiture.webp" width="832" height="1248" alt="Dario assis dans une voiture, la nuit" fetchpriority="high" />
       <div class="hero-shade"></div>
       <div class="hero-copy">
-        <h1 id="hero-name">Dario <Badge kind="skull" /></h1>
+        <h1 id="hero-name">Dario <Badge kind="cup" /></h1>
         <p class="hero-sub">Ma passion pour DJ Screw</p>
         <div class="hero-actions">
           <a class="round" href="#musiques" aria-label="Écouter mes musiques préférées">
@@ -38,7 +30,7 @@ import tracks from "../data/tracks.json";
     <section class="block" id="musiques" aria-labelledby="musiques-title">
       <div class="section-head">
         <h2 id="musiques-title">Mes musiques préférées</h2>
-        <span class="head-badges"><Badge kind="skull" /><Badge kind="cup" /></span>
+        <span class="head-badges"><Badge kind="cup" /></span>
       </div>
       <p class="lede">Le classement de DJ Screw, version chopped and screwed.</p>
       <ol class="tracks">
@@ -48,7 +40,7 @@ import tracks from "../data/tracks.json";
             <a class="track-main" href={t.url} target="_blank" rel="noopener noreferrer">
               <img src={t.cover} width="56" height="56" alt="" loading="lazy" />
               <span class="track-text">
-                <span class="track-title">{t.title} {t.badge === "skull" && <Badge kind="skull" />}{t.badge === "cup" && <Badge kind="cup" />}</span>
+                <span class="track-title">{t.title} {t.badge === "cup" && <Badge kind="cup" />}</span>
                 <span class="track-album">{t.detail} · {t.album}</span>
               </span>
             </a>
@@ -62,12 +54,10 @@ import tracks from "../data/tracks.json";
       <audio id="preview-audio" preload="none"></audio>
     </section>
 
-    <div class="divider" aria-hidden="true"><Mascot class="divider-skull" /></div>
-
     <section class="block gallery-block" id="galerie" aria-labelledby="galerie-title">
       <div class="section-head">
         <h2 id="galerie-title">DJ Screw &amp; la Screwed Up Click</h2>
-        <Badge kind="skull" />
+        <Badge kind="cup" />
       </div>
       <p class="lede">Photos libres, à faire défiler. Touchez une image pour lire son histoire.</p>
       <div class="carousel" tabindex="0" aria-label="Galerie photo horizontale">
@@ -82,9 +72,8 @@ import tracks from "../data/tracks.json";
   </main>
 
   <footer class="foot">
-    <Mascot class="foot-skull" />
     <p>Site personnel d’un fan de DJ Screw.</p>
-    <p class="foot-badges"><Badge kind="skull" /><Badge kind="cup" /> <span>dariopinheiro.com</span></p>
+    <p class="foot-badges"><Badge kind="cup" /> <span>dariopinheiro.com</span></p>
     <details class="credits">
       <summary>Crédits photo</summary>
       <ul>
